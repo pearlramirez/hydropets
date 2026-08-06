@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydro Pets 💧🐙</title>
+<style>
+  :root{
+    --bg:#071a2c; --bg2:#0c2c47; --panel:#0f3050; --panel2:#123a5f;
+    --ink:#eaf6ff; --muted:#9fc3e0; --line:rgba(255,255,255,.10);
+    --aqua:#38d0ff; --aqua2:#0aa2e6; --gold:#ffd45e; --green:#38e0a6; --pink:#ff8fb1;
+    --shadow:0 12px 34px rgba(0,0,0,.42); --r:20px;
+    --font-title:'Pecita','Brush Script MT','Segoe Script',cursive;
+  }
+  @font-face{font-family:'Pecita';src:url('https://fontlibrary.org/assets/fonts/pecita/c7230bc2a72ad2313a2e2e515b0fd16a/71eb605b8f5b6d6eb29f103be94eed7a/PecitaBook.otf') format('opentype');font-weight:normal;font-style:normal;font-display:swap}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><path d='M22 34 L8 21 a7 7 0 1 1 14-8 a7 7 0 1 1 14 8 Z' fill='rgba(255,255,255,0.05)'/></svg>") repeat, radial-gradient(1200px 700px at 85% -12%, var(--bg2), var(--bg)) fixed;min-height:100vh;-webkit-font-smoothing:antialiased;transition:background .4s}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 90px}
+  header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-bottom:10px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{font-size:36px;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+  h1{font-size:31px;margin:0;letter-spacing:.5px;font-family:var(--font-title);color:var(--pink);text-shadow:0 0 10px rgba(255,46,136,.55),0 0 22px rgba(18,214,198,.35)}
+  h2,.name,.tab,.lbtitle,.mascot h2,.sheet h3,#tourTitle,.status b,table.lb td b,.crown{font-family:var(--font-title)}
+  .sub{color:var(--muted);font-size:13px;margin-top:2px}
+  .hctrl{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{border:0;cursor:pointer;font-weight:800;font-size:14px;border-radius:12px;padding:10px 14px;color:#04263a;
+    background:linear-gradient(180deg,var(--aqua),var(--aqua2));box-shadow:var(--shadow);transition:transform .08s, filter .15s}
+  .btn:hover{filter:brightness(1.07)} .btn:active{transform:translateY(1px) scale(.98)}
+  .btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+  .btn.small{padding:7px 10px;font-size:12.5px;border-radius:10px}
+
+  .tabs{display:flex;gap:8px;margin:6px 0 14px}
+  .tab{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-weight:800;padding:9px 16px;border-radius:12px;font-size:14px;transition:.12s}
+  .tab.active{background:linear-gradient(180deg,var(--aqua),var(--aqua2));color:#04263a;border-color:transparent}
+  .view{display:none} .view.active{display:block}
+
+  .goalcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;box-shadow:var(--shadow)}
+  .goalcard .lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-right:2px}
+  .chip{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:13px;transition:.12s}
+  .chip:hover{transform:translateY(-2px)} .chip.sel{background:linear-gradient(180deg,var(--aqua),var(--aqua2));color:#04263a;border-color:transparent}
+  .goalcard input[type=number]{width:52px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-weight:800;font-size:15px;text-align:center;border-radius:10px;padding:6px;outline:none}
+  .goalcard select{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 9px;font-weight:700;font-size:13px;outline:none}
+  .sep{width:1px;height:26px;background:var(--line)}
+
+  .syncbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#7a8aa0;display:inline-block;margin-right:7px;vertical-align:middle}
+  .dot.on{background:var(--green);box-shadow:0 0 10px var(--green)} .dot.warn{background:var(--gold)} .dot.err{background:var(--pink)}
+  .syncbar .status{font-size:13px;color:var(--muted)} .syncbar .right{display:flex;gap:8px;flex-wrap:wrap}
+  .code{font-family:ui-monospace,Menlo,monospace;background:rgba(255,255,255,.08);padding:2px 8px;border-radius:8px;color:var(--ink);font-weight:700}
+
+  .challenge{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,rgba(255,212,94,.16),rgba(56,224,166,.10));border:1px solid var(--line);border-radius:14px;padding:11px 15px;margin-bottom:14px}
+  .challenge .ci{font-size:26px} .challenge .ct b{color:var(--gold)} .challenge .ct{font-size:13.5px;color:var(--ink)} .challenge small{color:var(--muted)}
+
+  .mascot{display:flex;align-items:center;gap:18px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .mascot .whale{font-size:60px;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+  .mascot .m-body{flex:1} .mascot h2{margin:0 0 4px;font-size:17px} .mascot .m-quip{color:var(--muted);font-size:13px;min-height:18px}
+  .thermo{height:14px;border-radius:999px;background:rgba(255,255,255,.10);margin-top:10px;overflow:hidden}
+  .thermo > i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--aqua),var(--green));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .mascot .m-stats{font-size:12px;color:var(--muted);margin-top:6px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .12s}
+  .card:hover{transform:translateY(-3px)} .card.thriving{box-shadow:0 0 0 2px var(--green), var(--shadow)}
+  .crown{position:absolute;top:10px;right:12px;font-size:22px;z-index:5}
+  .who{display:flex;align-items:center;gap:10px}
+  .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;color:#04263a;flex:0 0 auto}
+  .name{font-weight:800;font-size:15.5px;line-height:1.1} .lvl{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .badges{margin-top:4px;font-size:13px;min-height:16px;letter-spacing:1px}
+
+  .stage{position:relative;height:150px;margin:6px 0 6px;display:grid;place-items:center;border-radius:16px;overflow:hidden}
+  .aura{position:absolute;width:120px;height:120px;border-radius:50%;filter:blur(6px);opacity:.25;transition:opacity .5s, transform .5s}
+  .pet{font-size:64px;position:relative;z-index:2;animation:wob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+  @keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-4px)}}
+  .pet.happy{animation:hop .5s ease}
+  @keyframes hop{30%{transform:translateY(-22px) scale(1.08)}60%{transform:translateY(0) scale(.97)}}
+  .hat{position:absolute;z-index:3;font-size:26px;top:20px;left:50%;transform:translateX(-50%)}
+  .face{position:absolute;z-index:3;font-size:20px;top:60px;left:50%;transform:translateX(-50%)}
+  .neck{position:absolute;z-index:3;font-size:19px;top:96px;left:50%;transform:translateX(-50%)}
+  .held{position:absolute;z-index:3;font-size:24px;top:70px;right:44px}
+  .decor{position:absolute;z-index:1;font-size:22px;opacity:.92}
+  .sparkle{position:absolute;z-index:4;font-size:15px;top:40px;left:50%;transform:translateX(-50%);animation:spin 3.5s linear infinite}
+  @keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+  .rainbow{animation:hue 5s linear infinite} @keyframes hue{to{filter:hue-rotate(360deg)}}
+  .mood{position:absolute;z-index:4;right:12px;top:8px;font-size:24px}
+  .speech{position:absolute;z-index:5;left:50%;top:2px;transform:translateX(-50%);background:#fff;color:#0b2740;font-size:11px;font-weight:700;padding:4px 9px;border-radius:12px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.25);opacity:0;transition:.2s}
+  .speech.show{opacity:1;top:-6px}
+  .speech:after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#fff}
+
+  .hyd{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+  .hyd .bar{flex:1;height:12px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden}
+  .hyd .bar > i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--aqua),var(--aqua2));transition:width .5s}
+  .hyd .num{font-size:13px;font-weight:800;color:var(--muted)} .hyd .num b{color:var(--ink);font-size:16px}
+  .status{font-size:12px;color:var(--muted);text-align:center;min-height:16px;margin-bottom:8px}
+  .stars{text-align:center;font-size:13px;letter-spacing:1px;min-height:18px}
+  .cardbtns{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap} .cardbtns .btn{flex:1} .icobtn{flex:0 0 auto!important;padding:7px 9px}
+
+  .addrow{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .addrow input{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--ink);font-size:14px;outline:none;min-width:190px}
+  .addrow input:focus{border-color:var(--aqua)}
+
+  .lbctrl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .lbwrap{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:8px;box-shadow:var(--shadow)}
+  .lbtitle{padding:12px 12px 6px;font-size:15px;font-weight:800;color:var(--ink)} .lbsub{padding:0 12px 10px;color:var(--muted);font-size:12.5px}
+  table.lb{width:100%;border-collapse:collapse}
+  table.lb th,table.lb td{text-align:left;padding:11px 12px;font-size:14px;border-top:1px solid var(--line)}
+  table.lb th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px;border-top:0}
+  table.lb td.r{text-align:right;font-variant-numeric:tabular-nums} table.lb .rk{font-size:16px;width:34px}
+  table.lb tr.me{background:rgba(56,208,255,.08)}
+  .pill{display:inline-block;background:rgba(255,255,255,.08);border-radius:999px;padding:2px 9px;font-weight:800;font-size:13px}
+  .barmini{height:8px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:5px}
+  .barmini>i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--green))}
+  .empty{padding:26px 12px;text-align:center;color:var(--muted)}
+
+  .jokebar{margin-top:22px;text-align:center;color:var(--muted);font-size:13px;font-style:italic;min-height:20px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:14px;line-height:1.6}
+
+  .modal{position:fixed;inset:0;background:rgba(3,12,22,.6);backdrop-filter:blur(3px);display:none;place-items:center;z-index:70;padding:16px}
+  .modal.show{display:grid}
+  .sheet{width:min(560px,96vw);max-height:90vh;overflow:auto;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+  .sheet h3{margin:0 0 4px;font-size:19px} .sheet .hint{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+  .field{margin:14px 0} .field label{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px}
+  .field input[type=text]{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--ink);font-size:15px;outline:none}
+  .picker{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{position:relative;cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 10px;font-size:24px;line-height:1;transition:.12s}
+  .opt.sm{font-size:20px} .opt:hover{transform:translateY(-2px)} .opt.sel{border-color:var(--aqua);box-shadow:0 0 0 2px rgba(56,208,255,.35)}
+  .opt.lock{filter:grayscale(.6) brightness(.6);cursor:not-allowed} .opt .lk{position:absolute;right:-4px;bottom:-6px;font-size:9px;font-weight:800;background:#04263a;color:var(--gold);border-radius:8px;padding:1px 4px}
+  .sw{width:34px;height:34px;border-radius:10px;border:2px solid rgba(255,255,255,.25);cursor:pointer;transition:.12s} .sw.sel{border-color:#fff;transform:scale(1.1)}
+  .scene{position:relative;width:80px;height:48px;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid transparent}
+  .scene.sel{border-color:#fff} .scene.lock{filter:grayscale(.4) brightness(.65);cursor:not-allowed}
+  .scene .sn{position:absolute;left:5px;bottom:3px;font-size:9px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+  .sheet .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+  .prevbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;height:120px;position:relative;display:grid;place-items:center;overflow:hidden;margin-bottom:6px}
+
+  /* theme swatches */
+  .themegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+  .themeopt{cursor:pointer;border:2px solid transparent;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+  .themeopt.sel{border-color:#fff}
+  .themeopt .row{display:flex;gap:5px} .themeopt .row span{width:20px;height:20px;border-radius:6px}
+  .themeopt .tn{font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+
+  /* onboarding */
+  .tourdots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+  .tourdots i{width:8px;height:8px;border-radius:50%;background:var(--line)} .tourdots i.on{background:var(--aqua)}
+  .tourbig{font-size:52px;text-align:center;margin:6px 0 10px}
+
+  .fx{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+  .burst{position:absolute;font-size:24px;animation:pop 1s ease-out forwards}
+  @keyframes pop{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2);opacity:0}}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:12px 18px;border-radius:14px;box-shadow:var(--shadow);font-weight:700;z-index:90;transition:.25s;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">🏝️</div>
+      <div><h1>Hydro Pets 💕</h1><div class="sub" id="datesub"></div></div>
+    </div>
+    <div class="hctrl">
+      <button class="btn ghost small" id="howBtn">❓ How to play</button>
+      <button class="btn ghost small" id="themeBtn">🎨 Theme</button>
+      <button class="btn ghost small" id="resetDay">New day</button>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="pets">🐾 Pets</div>
+    <div class="tab" data-tab="board">🏆 Leaderboards</div>
+  </div>
+
+  <div class="syncbar">
+    <div class="status"><span class="dot" id="dot"></span><span id="syncText">Local mode — playing on this screen only</span></div>
+    <div class="right">
+      <button class="btn small" id="goLive">🌐 Go live (shared)</button>
+      <button class="btn ghost small" id="joinBtn">Join with code</button>
+      <button class="btn ghost small" id="copyInvite" style="display:none">📋 Copy invite</button>
+    </div>
+  </div>
+
+  <div class="view active" id="view-pets">
+    <div class="goalcard">
+      <span class="lab">Daily goal</span>
+      <div class="picker" id="goalChips"></div>
+      <input id="goalNum" type="number" min="1" max="30" title="custom bottles">
+      <span class="lab">bottles</span>
+      <div class="sep"></div>
+      <span class="lab">Bottle size</span>
+      <select id="ozSel"><option value="20">20 oz</option><option value="24">24 oz</option><option value="30">30 oz</option><option value="32">32 oz</option><option value="40">40 oz</option></select>
+      <span class="lab" id="goalOz"></span>
+    </div>
+    <div class="challenge"><div class="ci" id="chIcon">🎯</div><div class="ct"><b>Today's challenge:</b> <span id="chText"></span> <br><small id="chSub"></small></div></div>
+    <div class="mascot">
+      <div class="whale" id="mascotEmoji">🐋</div>
+      <div class="m-body"><h2 id="mascotName">Sploosh, the office whale</h2><div class="m-quip" id="mascotQuip"></div>
+        <div class="thermo"><i id="thermoFill"></i></div><div class="m-stats" id="mascotStats"></div></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="addrow"><input id="newName" type="text" placeholder="Add a teammate…" maxlength="18"><button class="btn" id="addBtn">+ Add teammate</button></div>
+    <div class="jokebar" id="jokebar"></div>
+    <footer>Drink a bottle → tap <b>💧 Feed</b> → your pet perks up &amp; earns a ⭐. Hit the goal to <b>THRIVE</b>. Tap <b>🎨</b> to dress your pet &amp; unlock new gear.</footer>
+  </div>
+
+  <div class="view" id="view-board">
+    <div class="lbctrl" id="lbctrl">
+      <div class="chip sel" data-period="daily">📅 Daily</div>
+      <div class="chip" data-period="weekly">🗓️ Weekly</div>
+      <div class="chip" data-period="monthly">📆 Monthly</div>
+      <div class="chip" data-period="quarterly">🏆 Quarterly</div>
+    </div>
+    <div class="lbwrap">
+      <div class="lbtitle" id="lbTitle"></div><div class="lbsub" id="lbSub"></div>
+      <table class="lb"><thead><tr><th>#</th><th>Teammate</th><th>Pet</th><th class="r">Bottles</th><th class="r">Oz</th></tr></thead><tbody id="lbBody"></tbody></table>
+      <div class="empty" id="lbEmpty" style="display:none">No sips logged in this window yet. Be the first! 💧</div>
+    </div>
+    <footer>Weekly = Mon–today · Monthly = this calendar month · Quarterly = this calendar quarter.</footer>
+  </div>
+</div>
+
+<!-- customize modal -->
+<div class="modal" id="custModal"><div class="sheet">
+  <h3>Customize your Hydro Pet 🎨</h3>
+  <div class="hint" id="custHint"></div>
+  <div class="prevbox" id="prevBox"></div>
+  <div class="field"><label>Pet name</label><input type="text" id="petName" maxlength="20" placeholder="Sir Sips-a-lot"></div>
+  <div class="field"><label>Creature</label><div class="picker" id="creaturePick"></div></div>
+  <div class="field"><label>Aura color</label><div class="picker" id="colorPick"></div></div>
+  <div class="field"><label>Hat</label><div class="picker" id="hatPick"></div></div>
+  <div class="field"><label>Glasses / face</label><div class="picker" id="facePick"></div></div>
+  <div class="field"><label>Neckwear</label><div class="picker" id="neckPick"></div></div>
+  <div class="field"><label>Held item</label><div class="picker" id="itemPick"></div></div>
+  <div class="field"><label>Background scene</label><div class="picker" id="bgPick"></div></div>
+  <div class="field"><label>Room decor (pick up to 4)</label><div class="picker" id="decorPick"></div></div>
+  <div class="actions"><button class="btn ghost" id="custCancel">Cancel</button><button class="btn" id="custSave">Save pet</button></div>
+</div></div>
+
+<!-- theme modal -->
+<div class="modal" id="themeModal"><div class="sheet">
+  <h3>Pick a color theme 🎨</h3>
+  <div class="hint">Your personal look for this device. Everyone can choose their own.</div>
+  <div class="themegrid" id="themeGrid"></div>
+  <div class="actions"><button class="btn" id="themeClose">Done</button></div>
+</div></div>
+
+<!-- how-to / onboarding modal -->
+<div class="modal" id="tourModal"><div class="sheet">
+  <div class="tourbig" id="tourEmoji">💧</div>
+  <h3 id="tourTitle"></h3>
+  <div class="hint" id="tourBody" style="font-size:14px;color:var(--ink)"></div>
+  <div class="tourdots" id="tourDots"></div>
+  <div class="actions">
+    <button class="btn ghost" id="tourSkip">Skip</button>
+    <button class="btn ghost" id="tourBack">Back</button>
+    <button class="btn" id="tourNext">Next</button>
+  </div>
+</div></div>
+
+<!-- join modal -->
+<div class="modal" id="joinModal"><div class="sheet">
+  <h3>Join a shared board 🌐</h3>
+  <div class="hint">Paste the room code a teammate shared. Your board will sync live with theirs.</div>
+  <div class="field"><label>Room code</label><input type="text" id="joinCode" placeholder="e.g. 4f8a…"></div>
+  <div class="actions"><button class="btn ghost" id="joinCancel">Cancel</button><button class="btn" id="joinGo">Join</button></div>
+</div></div>
+
+<div class="fx" id="fx"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY="hydro-pets-v3", TKEY="hydro-pets-theme", OKEY="hydro-pets-onboarded";
+  var GAS_URL="https://script.google.com/macros/s/AKfycbzBiEW2eVeH6EhJrCQlo8M5P4dRYSE4nGxr_r29w0_VoWBblW5MssugNethP5tPmm6BOQ/exec"; // team Google Sheet backend
+  function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+
+  var CREATURES=["🐙","🐸","🐬","🦆","🐧","🐠","🐢","🦖","🦄","🐱","🐶","🐼","🦥","🐡","🦈","🐊","🦦","🦫","🐳","🦭","🦞","🐝","🦋","🐙","🦩","🐥","🦉","🐧"];
+  var COLORS=["#38d0ff","#38e0a6","#ffd45e","#ff8fb1","#b28bff","#ff9e57","#6ee7ff","#9be15d","#ff6b6b","#f2f2f2"];
+  var PETNAMES=["Sir Sips-a-lot","Bubbles","Splashy","Captain Gulp","Drippy","Aqua","H2Whoa","Puddles","Nessie Jr.","Wetzel","Mister Moist","Guzzler","Tide Pod (legally distinct)","Sploosh","Damp Kevin"];
+
+  // unlockable catalog: c = stars needed (permanent, not spent)
+  var CATALOG={
+    hat:[{e:"",c:0},{e:"🎩",c:0},{e:"🧢",c:0},{e:"🎀",c:0},{e:"👑",c:15},{e:"🎓",c:25},{e:"🤠",c:40},{e:"👒",c:55},{e:"⛑️",c:70},{e:"🎃",c:90},{e:"🕎",c:110},{e:"👽",c:140}],
+    face:[{e:"",c:0},{e:"🕶️",c:5},{e:"👓",c:12},{e:"🥽",c:30},{e:"🧐",c:50},{e:"🤡",c:75}],
+    neck:[{e:"",c:0},{e:"🎀",c:0},{e:"👔",c:10},{e:"🧣",c:22},{e:"📿",c:45},{e:"🎗️",c:65}],
+    item:[{e:"",c:0},{e:"🎈",c:0},{e:"⚽",c:10},{e:"🎸",c:22},{e:"📚",c:30},{e:"🍹",c:40},{e:"🎮",c:60},{e:"🏆",c:85}],
+    decor:[{e:"🌴",c:0},{e:"🌺",c:0},{e:"🩴",c:0},{e:"🍹",c:10},{e:"🪑",c:14},{e:"🎈",c:18},{e:"🔥",c:26},{e:"🛋️",c:32},{e:"💡",c:38},{e:"🦩",c:50},{e:"🖼️",c:60},{e:"🎉",c:70},{e:"🏆",c:85},{e:"🌟",c:100}]
+  };
+  var SCENES=[
+    {id:"villa",n:"Villa 💕",c:0,css:"linear-gradient(180deg,#ff9ecb 0 55%,#ffd6a5 55% 100%)"},
+    {id:"firepit",n:"Firepit 🔥",c:22,css:"linear-gradient(180deg,#3a1550,#ff6f61)"},
+    {id:"studio",n:"Studio",c:0,css:"radial-gradient(120px 90px at 50% 60%, rgba(56,208,255,.14), rgba(0,0,0,.05))"},
+    {id:"pool",n:"Pool",c:8,css:"linear-gradient(180deg,#5fc9f3,#2f8fd6)"},
+    {id:"beach",n:"Beach",c:18,css:"linear-gradient(180deg,#7fd7ff 0 52%,#ffe6a7 52% 100%)"},
+    {id:"forest",n:"Forest",c:32,css:"linear-gradient(180deg,#bfe9c9,#5db487)"},
+    {id:"sunset",n:"Sunset",c:48,css:"linear-gradient(180deg,#ff9e57,#ff6b6b,#7a3b8f)"},
+    {id:"city",n:"City",c:60,css:"linear-gradient(180deg,#3a4a63,#8892a6)"},
+    {id:"space",n:"Space",c:78,css:"radial-gradient(circle at 30% 30%, #35357a, #0a0a24)"},
+    {id:"rainbow",n:"Rainbow",c:95,css:"linear-gradient(135deg,#ff9aa2,#ffdac1,#e2f0cb,#b5ead7,#c7ceea)"},
+    {id:"aquarium",n:"Aquarium",c:120,css:"linear-gradient(180deg,#0a6b8a,#0aa2c0)"}
+  ];
+
+  var THEMES={
+    villa:{n:"Villa 💕",vars:{bg:"#2a0a3a",bg2:"#7b2b8f",panel:"#3a1550",panel2:"#511a6b",ink:"#fff3e9",muted:"#f2c6e0",line:"rgba(255,255,255,.14)",aqua:"#12d6c6",aqua2:"#00b3c6",gold:"#ffd23f",green:"#7cf0d6",pink:"#ff2e88"}},
+    ocean:{n:"Ocean",vars:{bg:"#071a2c",bg2:"#0c2c47",panel:"#0f3050",panel2:"#123a5f",ink:"#eaf6ff",muted:"#9fc3e0",line:"rgba(255,255,255,.10)",aqua:"#38d0ff",aqua2:"#0aa2e6",gold:"#ffd45e",green:"#38e0a6",pink:"#ff8fb1"}},
+    sunset:{n:"Sunset",vars:{bg:"#2a0f1e",bg2:"#4a1b2e",panel:"#3a1526",panel2:"#4d1d31",ink:"#ffefe6",muted:"#e6b4a6",line:"rgba(255,255,255,.10)",aqua:"#ff9e57",aqua2:"#ff6b6b",gold:"#ffd45e",green:"#ffb37a",pink:"#ff8fb1"}},
+    forest:{n:"Forest",vars:{bg:"#08231a",bg2:"#0d3527",panel:"#0f3b2b",panel2:"#124a36",ink:"#eafff4",muted:"#9fd8bd",line:"rgba(255,255,255,.10)",aqua:"#38e0a6",aqua2:"#1fae7e",gold:"#ffd45e",green:"#9be15d",pink:"#7fd7a0"}},
+    grape:{n:"Grape",vars:{bg:"#1e1030",bg2:"#2c1747",panel:"#2a1543",panel2:"#371c57",ink:"#f2eaff",muted:"#c3aee0",line:"rgba(255,255,255,.10)",aqua:"#b28bff",aqua2:"#8a5cf0",gold:"#ffd45e",green:"#38e0a6",pink:"#ff8fb1"}},
+    midnight:{n:"Midnight",vars:{bg:"#0b0f14",bg2:"#141b24",panel:"#161d27",panel2:"#1d2732",ink:"#eef3f8",muted:"#9fb0c0",line:"rgba(255,255,255,.09)",aqua:"#6ee7ff",aqua2:"#38a9c9",gold:"#ffd45e",green:"#38e0a6",pink:"#ff8fb1"}},
+    daylight:{n:"Daylight",vars:{bg:"#eaf6ff",bg2:"#d7eefc",panel:"#ffffff",panel2:"#f2f9ff",ink:"#0b2740",muted:"#4d7699",line:"rgba(11,39,64,.12)",aqua:"#38d0ff",aqua2:"#0aa2e6",gold:"#e0a900",green:"#12b886",pink:"#e864a0"}},
+    bubblegum:{n:"Bubblegum",vars:{bg:"#3a1030",bg2:"#5a1a4a",panel:"#4d1540",panel2:"#631a52",ink:"#fff0fa",muted:"#f0aede",line:"rgba(255,255,255,.12)",aqua:"#ff8fd0",aqua2:"#ff5fb0",gold:"#ffe066",green:"#7df0c4",pink:"#ffb3e6"}}
+  };
+
+  var CHEERS=["Glug glug, legend. 🥤","You're basically a houseplant now. 🌿","Hydration nation! 🌊","Your kidneys thank you. 🫘","Sip happens. 💧","Stay moist, stay mighty. 💪","Water you waiting for? More! 💦","Certified wet. In a good way. 😎"];
+  var MASCOT_QUIPS=["I'm 60% water and 100% proud of you.","Feed me... with your hydration.","A dry office is a sad office. Sip up!","I once evaporated from neglect. Never again.","Team's looking juicy today. 🧃","Every bottle counts. Even the tiny sad ones.","Whale, whale, whale... look who's hydrating."];
+  var MOOD_QUIPS={dry:["I'm drier than a stand-up open mic.","Send water. And maybe a lawyer.","*tumbleweed noises*","I've seen deserts with better vibes."],low:["A sip! A single glorious sip!","We're getting there... slowly.","My crust is forming. Halp.","Baby steps. Baby sips."],mid:["Okay okay, now we're talking.","Halfway hydrated, fully iconic.","My will to live is returning.","Keep 'em coming, chief."],high:["Almost thriving! Don't stop!","So close I can taste it (it's water).","One more for maximum glow.","I'm practically glistening."],thrive:["THRIVING. Moisturized. 💅","Peak hydration. I am a god.","Goal smashed! I'm a waterfall now.","LOOK how hydrated I am."]};
+  var JOKES=["Why did the water break up with the ice? Too cold. 🧊","Tap water: the OG streaming service. 🚰","I only drink water on days that end in 'y'. 💧","Be like water — mostly, be inside a bottle.","Hydrohomies assemble. 🤝💦","Drink water, they said. It'll be fun, they said.","8 bottles a day keeps the 'why am I tired' away.","Water you doing? Hopefully drinking water."];
+  var CHALLENGES=[{i:"🌅",t:"Early Bird: log your first bottle before 10am."},{i:"🏁",t:"Race to the crown — first to hit goal wins the day."},{i:"🤝",t:"Cheer at least 2 teammates' pets today."},{i:"🎨",t:"Give your pet a fresh look today."},{i:"💥",t:"Double-sip hour: log 2 bottles before lunch."},{i:"🐳",t:"Team goal: get Sploosh the whale to 100%."},{i:"🔥",t:"Extend your streak — don't break the chain!"},{i:"🏆",t:"Beat yesterday's bottle count."}];
+
+  var TOUR=[
+    {e:"💧",t:"Welcome to Hydro Pets!",b:"Every teammate has a little water pet. Drink water → keep your pet happy → climb the leaderboard. Let's take 20 seconds to learn how."},
+    {e:"🥤",t:"Feed your pet",b:"Finish a bottle in real life, then tap <b>💧 Feed</b> on your card. Your pet perks up, does a happy hop, and you earn a <b>⭐</b>."},
+    {e:"🤩",t:"Make it THRIVE",b:"Hit your daily goal (default <b>3 bottles × 30 oz = 90 oz</b>) to make your pet THRIVE and keep a 🔥 streak. Change the goal or bottle size at the top."},
+    {e:"🎨",t:"Dress & unlock",b:"Tap <b>🎨</b> to customize: creature, colors, hats, glasses, neckwear, held items, background scenes, and room decor. Earn ⭐ to <b>unlock</b> fancier gear — it's permanent, not spent!"},
+    {e:"🏆",t:"Compete",b:"The <b>🏆 Leaderboards</b> tab shows Daily, Weekly, Monthly & Quarterly standings for the whole crew."},
+    {e:"🌐",t:"Play together",b:"Click <b>🌐 Go live</b> to create a shared room, then send the code to teammates so everyone updates one board. Pick your own <b>🎨 Theme</b> anytime. That's it — sip up! 💦"}
+  ];
+
+  function pad(n){return n<10?("0"+n):(""+n);}
+  function isoDay(d){d=d||new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+  var _id=0;
+  function mkPet(i){return {creature:CREATURES[i%CREATURES.length],color:COLORS[i%COLORS.length],name:PETNAMES[i%PETNAMES.length],hat:"",face:"",neck:"",item:"",bg:"villa",decor:[]};}
+  function normPet(p){p=p||{};return {creature:p.creature||CREATURES[0],color:p.color||COLORS[0],name:p.name||"My Pet",hat:p.hat||"",face:p.face||"",neck:p.neck||"",item:p.item||"",bg:p.bg||"villa",decor:Array.isArray(p.decor)?p.decor:[]};}
+  function mk(name,i){return {id:"p"+(Date.now()+(_id++))+"_"+Math.floor(Math.random()*1e4),name:name,today:0,stars:0,streak:0,lastGoalDay:null,pet:mkPet(i),history:{}};}
+
+  function freshState(){var roster=["Alex","Mel","Charlie","Duke","Colette","Pearl","Emma","Joey","Logan"];
+    return {v:2,version:1,goal:3,ozPer:30,day:isoDay(),room:null,people:roster.map(function(n,i){return mk(n,i);})};}
+  function loadLocal(){try{var s=JSON.parse(lsGet(KEY));if(s&&s.people&&s.people.length)return migrate(s);}catch(e){}return freshState();}
+  function migrate(s){if(!s.ozPer)s.ozPer=30;if(!s.goal)s.goal=3;if(!s.people||!s.people.length)return freshState();
+    s.people.forEach(function(p){if(!p.history)p.history={};if(p.today&&!p.history[s.day])p.history[s.day]=p.today;p.pet=normPet(p.pet);});return s;}
+  function saveLocal(){lsSet(KEY,JSON.stringify(state));}
+
+  var state=loadLocal(), lastAppliedVersion=state.version||1;
+  // Live board is backed by the team Google Sheet (GAS_URL).
+
+  function rollover(){var t=isoDay(),changed=false;
+    if(state.day!==t){state.people.forEach(function(p){if(p.today<state.goal)p.streak=0;p.today=(p.history&&p.history[t])||0;});state.day=t;bump();changed=true;}
+    else{state.people.forEach(function(p){p.today=(p.history&&p.history[t])||p.today||0;});}
+    return changed;}
+  rollover();
+
+  // theme
+  function applyTheme(id){var t=THEMES[id]||THEMES.ocean;for(var k in t.vars){if(t.vars.hasOwnProperty(k))document.documentElement.style.setProperty("--"+k,t.vars[k]);}}
+  var themeId=lsGet(TKEY)||"villa"; applyTheme(themeId);
+
+  var grid=document.getElementById("grid"), goalNum=document.getElementById("goalNum"), ozSel=document.getElementById("ozSel");
+  document.getElementById("datesub").textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  var dot=document.getElementById("dot"), syncText=document.getElementById("syncText"), copyInviteBtn=document.getElementById("copyInvite");
+
+  function initials(n){return n.trim().split(/\s+/).map(function(w){return w[0]||"";}).join("").slice(0,2).toUpperCase();}
+  function levelInfo(stars){var titles=["Droplet","Puddle","Trickle","Stream","Creek","River","Rapids","Lake","Bay","Ocean","Tsunami","Kraken"];var lvl=Math.floor(stars/8)+1;return {lvl:lvl,title:titles[Math.min(lvl-1,titles.length-1)]};}
+  function evoFor(stars){var lvl=levelInfo(stars).lvl;
+    if(lvl<=2)return{lvl:lvl,scale:.82,name:"Hatchling 🥚"};
+    if(lvl<=4)return{lvl:lvl,scale:1.0,name:"Junior"};
+    if(lvl<=7)return{lvl:lvl,scale:1.2,name:"Grown",glow:true};
+    if(lvl<=10)return{lvl:lvl,scale:1.42,name:"Elder ✨",glow:true,sparkle:true};
+    return{lvl:lvl,scale:1.65,name:"Legendary 🌟",glow:true,sparkle:true,rainbow:true};}
+  function mood(pct){if(pct<=0)return{k:"dry",face:"😵",word:"bone dry"};if(pct<25)return{k:"low",face:"🥵",word:"parched"};if(pct<50)return{k:"mid",face:"😐",word:"sipping"};if(pct<80)return{k:"high",face:"🙂",word:"refreshed"};if(pct<100)return{k:"high",face:"😄",word:"splashy"};return{k:"thrive",face:"🤩",word:"THRIVING"};}
+  function badgesFor(p){var b=[];if(p.today>=state.goal)b.push("🏆");if(p.streak>=3)b.push("🔥");if(p.stars>=50)b.push("💯");if(levelInfo(p.stars).lvl>=5)b.push("🌊");return b.join(" ");}
+  function sceneCss(id){for(var i=0;i<SCENES.length;i++)if(SCENES[i].id===id)return SCENES[i].css;return SCENES[0].css;}
+  var DPOS=["left:8px;bottom:6px","right:8px;bottom:6px","left:8px;top:8px","right:44px;bottom:6px"];
+
+  function petStageHTML(p,thriving){
+    var pet=normPet(p.pet), pct=Math.round(p.today/state.goal*100);
+    var m=mood(pct), auraOp=Math.max(.12,Math.min(.85,pct/110)), auraScale=1+Math.min(.6,pct/160);
+    var evo=evoFor(p.stars||0), size=Math.round(60*evo.scale), glow=(thriving?14:0)+(evo.glow?12:0);
+    var dec=pet.decor.slice(0,4).map(function(e,idx){return '<div class="decor" style="'+DPOS[idx]+'">'+e+'</div>';}).join("");
+    return '<div class="stage" style="background:'+sceneCss(pet.bg)+'">'+
+      dec+
+      '<div class="aura'+(evo.rainbow?' rainbow':'')+'" style="background:'+pet.color+';opacity:'+auraOp+';transform:scale('+auraScale+')"></div>'+
+      (thriving?'<div class="aura" style="background:'+pet.color+';opacity:.3;transform:scale(1.5);animation:bob 2s infinite"></div>':'')+
+      (evo.sparkle?'<div class="sparkle">✨</div>':'')+
+      '<div class="speech" id="sp-'+p.id+'"></div>'+
+      (pet.hat?'<div class="hat">'+pet.hat+'</div>':'')+
+      (pet.face?'<div class="face">'+pet.face+'</div>':'')+
+      (pet.neck?'<div class="neck">'+pet.neck+'</div>':'')+
+      (pet.item?'<div class="held">'+pet.item+'</div>':'')+
+      '<div class="mood">'+m.face+'</div>'+
+      '<div class="pet'+(evo.rainbow?' rainbow':'')+'" id="pet-'+p.id+'" style="font-size:'+size+'px;filter:drop-shadow(0 0 '+glow+'px '+pet.color+')">'+pet.creature+'</div></div>';
+  }
+
+  function renderGoalPicker(){var chips=document.getElementById("goalChips");chips.innerHTML="";
+    [2,3,4].forEach(function(v){var c=document.createElement("div");c.className="chip"+(state.goal===v?" sel":"");c.innerHTML=v+" <small>("+(v*state.ozPer)+"oz)</small>";c.onclick=function(){setGoal(v);};chips.appendChild(c);});
+    goalNum.value=state.goal;ozSel.value=String(state.ozPer);document.getElementById("goalOz").textContent="= "+(state.goal*state.ozPer)+" oz / day";}
+  function setGoal(v){v=Math.max(1,Math.min(30,v||3));syncedAction(function(){state.goal=v;bump();});}
+  goalNum.addEventListener("change",function(){setGoal(parseInt(goalNum.value||"3",10));});
+  ozSel.addEventListener("change",function(){var o=parseInt(ozSel.value,10);syncedAction(function(){state.ozPer=o;bump();});});
+
+  function dayNumber(){var d=new Date(),start=new Date(d.getFullYear(),0,0);return Math.floor((d-start)/86400000);}
+  function renderChallenge(){var c=CHALLENGES[dayNumber()%CHALLENGES.length];document.getElementById("chIcon").textContent=c.i;document.getElementById("chText").textContent=c.t;document.getElementById("chSub").textContent="Everyone sees the same challenge — go team! 🐾";}
+
+  function render(){
+    var goal=state.goal;
+    var order=state.people.map(function(p,i){return{p:p,i:i};}).sort(function(a,b){return (b.p.today-a.p.today)||(b.p.stars-a.p.stars);});
+    var crownId=null,best=-1;state.people.forEach(function(p){var pc=p.today/goal;if(pc>best){best=pc;crownId=p.id;}});if(best<=0)crownId=null;
+    grid.innerHTML="";
+    order.forEach(function(o){
+      var p=o.p, pet=normPet(p.pet), pct=Math.round(p.today/goal*100), fill=Math.min(100,pct);
+      var lv=levelInfo(p.stars), evo=evoFor(p.stars), thriving=pct>=100, m=mood(pct);
+      var starStr="";for(var s=0;s<Math.min(p.today,goal);s++)starStr+="⭐";
+      var card=document.createElement("div");card.className="card"+(thriving?" thriving":"");
+      card.innerHTML=(crownId===p.id?'<div class="crown" title="Happiest pet!">👑</div>':'')+
+        '<div class="who"><div class="avatar" style="background:'+pet.color+'">'+initials(p.name)+'</div><div>'+
+          '<div class="name">'+esc(p.name)+'</div><div class="lvl">Lv.'+lv.lvl+' '+esc(evo.name)+' · '+p.stars+'⭐'+(p.streak>0?' · 🔥'+p.streak:'')+'</div>'+
+          '<div class="badges">'+badgesFor(p)+'</div></div></div>'+
+        petStageHTML(p,thriving)+
+        '<div class="status"><b>'+esc(pet.name)+'</b> is '+m.word+'</div>'+
+        '<div class="hyd"><span class="num"><b>'+p.today+'</b>/'+goal+' <small>('+(p.today*state.ozPer)+'oz)</small></span><div class="bar"><i style="width:'+fill+'%"></i></div></div>'+
+        '<div class="stars">'+starStr+'</div>'+
+        '<div class="cardbtns">'+
+          '<button class="btn small" data-add="'+p.id+'">💧 Feed</button>'+
+          '<button class="btn ghost small" data-cheer="'+p.id+'">👏 Cheer</button>'+
+          '<button class="btn ghost small icobtn" data-cust="'+p.id+'" title="Customize">🎨</button>'+
+          '<button class="btn ghost small icobtn" data-undo="'+p.id+'" title="Undo">–</button>'+
+          '<button class="btn ghost small icobtn" data-del="'+p.id+'" title="Remove">✕</button></div>';
+      grid.appendChild(card);
+    });
+    renderGoalPicker();renderMascot();renderBoard();saveLocal();
+  }
+
+  function renderMascot(){var goal=state.goal,tot=goal*state.people.length||1,t=0,st=0,g=0;
+    state.people.forEach(function(p){t+=p.today;st+=p.stars;if(p.today>=goal)g++;});
+    var pct=Math.min(100,Math.round(t/tot*100));document.getElementById("thermoFill").style.width=pct+"%";
+    document.getElementById("mascotStats").textContent=t+" bottles today ("+(t*state.ozPer)+" oz) · "+st+" ⭐ all-time · "+g+"/"+state.people.length+" pets thriving";
+    document.getElementById("mascotEmoji").textContent=pct>=100?"🐳":pct>=60?"🐋":pct>=30?"🐬":"🐟";
+    document.getElementById("mascotQuip").textContent=pct>=100?"WE DID IT. Most hydrated whale in the sea. 🌊🏆":MASCOT_QUIPS[Math.floor(Math.random()*MASCOT_QUIPS.length)];}
+
+  // leaderboard
+  var period="daily";
+  function weekStartKey(){var d=new Date(),wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd);return isoDay(d);}
+  function monthPrefix(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1);}
+  function quarterStartKey(){var d=new Date(),q=Math.floor(d.getMonth()/3);return isoDay(new Date(d.getFullYear(),q*3,1));}
+  function inRange(key){if(period==="daily")return key===state.day;if(period==="weekly")return key>=weekStartKey();if(period==="monthly")return key.indexOf(monthPrefix())===0;if(period==="quarterly")return key>=quarterStartKey();return false;}
+  function periodTotal(p){var sum=0,h=p.history||{};for(var k in h){if(h.hasOwnProperty(k)&&inRange(k))sum+=h[k];}if(period==="daily")sum=p.today;return sum;}
+  function renderBoard(){
+    var rows=state.people.map(function(p){return{p:p,n:periodTotal(p)};}).sort(function(a,b){return b.n-a.n;});
+    var max=Math.max(1,rows.length?rows[0].n:1);
+    var titles={daily:"📅 Today",weekly:"🗓️ This week (Mon–today)",monthly:"📆 This month",quarterly:"🏆 This quarter"};
+    var qNames=["Q1","Q2","Q3","Q4"],now=new Date();
+    var subs={daily:now.toLocaleDateString(undefined,{month:'long',day:'numeric'}),weekly:"since "+weekStartKey(),monthly:now.toLocaleDateString(undefined,{month:'long',year:'numeric'}),quarterly:qNames[Math.floor(now.getMonth()/3)]+" "+now.getFullYear()};
+    document.getElementById("lbTitle").textContent=titles[period]+" — bottle leaderboard";
+    document.getElementById("lbSub").textContent=subs[period];
+    var body=document.getElementById("lbBody");body.innerHTML="";
+    document.getElementById("lbEmpty").style.display=rows.some(function(r){return r.n>0;})?"none":"";
+    var medals=["🥇","🥈","🥉"];
+    rows.forEach(function(r,idx){var p=r.p,pet=normPet(p.pet),tr=document.createElement("tr");if(p.name==="Pearl")tr.className="me";
+      var rk=idx<3&&r.n>0?medals[idx]:(idx+1);
+      tr.innerHTML='<td class="rk">'+rk+'</td><td><b>'+esc(p.name)+'</b><div class="barmini"><i style="width:'+Math.round(r.n/max*100)+'%"></i></div></td>'+
+        '<td>'+pet.creature+' '+esc(pet.name)+'</td><td class="r"><span class="pill">'+r.n+'</span></td><td class="r">'+(r.n*state.ozPer)+'</td>';
+      body.appendChild(tr);});
+  }
+  document.getElementById("lbctrl").addEventListener("click",function(e){var c=e.target.closest(".chip");if(!c)return;period=c.dataset.period;[].forEach.call(this.children,function(x){x.classList.toggle("sel",x===c);});renderBoard();});
+  document.querySelector(".tabs").addEventListener("click",function(e){var t=e.target.closest(".tab");if(!t)return;var id=t.dataset.tab;[].forEach.call(this.children,function(x){x.classList.toggle("active",x===t);});document.getElementById("view-pets").classList.toggle("active",id==="pets");document.getElementById("view-board").classList.toggle("active",id==="board");if(id==="board")renderBoard();});
+
+  function findP(id){for(var i=0;i<state.people.length;i++)if(state.people[i].id===id)return state.people[i];return null;}
+  function bump(){state.version=(state.version||1)+1;}
+  function say(id,txt){var el=document.getElementById("sp-"+id);if(!el)return;el.textContent=txt;el.classList.add("show");setTimeout(function(){el.classList.remove("show");},1600);}
+  function jump(id){var el=document.getElementById("pet-"+id);if(el){el.classList.remove("happy");void el.offsetWidth;el.classList.add("happy");}}
+  function logToday(p,delta){p.today=Math.max(0,(p.today||0)+delta);if(!p.history)p.history={};p.history[state.day]=p.today;}
+
+  function addBottle(id){syncedAction(function(){var p=findP(id);if(!p)return;var goal=state.goal,wasAt=p.today>=goal;var beforeLvl=evoFor(p.stars).lvl;logToday(p,1);p.stars++;var afterEvo=evoFor(p.stars);
+    if(!wasAt&&p.today>=goal){if(p.lastGoalDay!==state.day){p.streak=(p.streak||0)+1;p.lastGoalDay=state.day;}burst("🎉",true);toast((p.pet?p.pet.name:p.name)+" is THRIVING! 🏆");var tq=MOOD_QUIPS.thrive;say(id,tq[Math.floor(Math.random()*tq.length)]);}
+    else{toast(CHEERS[Math.floor(Math.random()*CHEERS.length)]);var k=mood(p.today/goal*100).k,arr=MOOD_QUIPS[k]||MOOD_QUIPS.mid;say(id,arr[Math.floor(Math.random()*arr.length)]);}
+    if(afterEvo.lvl>beforeLvl){burst("✨",true);toast((p.pet?p.pet.name:p.name)+" EVOLVED to "+afterEvo.name+"! 🌟");}
+    droplets(id);jump(id);bump();});}
+  function undo(id){syncedAction(function(){var p=findP(id);if(!p||p.today<=0)return;logToday(p,-1);if(p.stars>0)p.stars--;bump();});}
+  function del(id){var p=findP(id);if(!p)return;if(!confirm("Remove "+p.name+" and their pet?"))return;syncedAction(function(){state.people=state.people.filter(function(x){return x.id!==id;});bump();});}
+  function cheer(id){var p=findP(id);if(!p)return;say(id,["you got this! 🔥","drink drink drink! 🥤","hydrate or diedrate 💀💧","proud of you 🥹"][Math.floor(Math.random()*4)]);jump(id);burst("💧",false);toast("You cheered on "+p.name+"'s pet!");}
+
+  document.getElementById("resetDay").addEventListener("click",function(){if(!confirm("Start a new day? Today's counts reset (history, ⭐ & streaks kept)."))return;syncedAction(function(){state.people.forEach(function(p){if(p.today<state.goal)p.streak=0;p.today=0;});state.day=isoDay();bump();});});
+  document.getElementById("addBtn").addEventListener("click",addTeammate);
+  document.getElementById("newName").addEventListener("keydown",function(e){if(e.key==="Enter")addTeammate();});
+  function addTeammate(){var inp=document.getElementById("newName"),n=inp.value.trim();if(!n)return;syncedAction(function(){state.people.push(mk(n,state.people.length));bump();});inp.value="";toast(n+" joined with a new pet! 🐣");}
+  grid.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.add)addBottle(b.dataset.add);else if(b.dataset.cheer)cheer(b.dataset.cheer);else if(b.dataset.cust)openCust(b.dataset.cust);else if(b.dataset.undo)undo(b.dataset.undo);else if(b.dataset.del)del(b.dataset.del);});
+
+  // ===== customize =====
+  var custModal=document.getElementById("custModal"), custId=null, sel={};
+  function optPicker(containerId,catKey,stars){var el=document.getElementById(containerId);el.innerHTML="";
+    CATALOG[catKey].forEach(function(it){var unlocked=stars>=it.c;var d=document.createElement("div");
+      d.className="opt sm"+(sel[catKey]===it.e?" sel":"")+(unlocked?"":" lock");
+      d.innerHTML=(it.e||"🚫")+(unlocked?"":'<span class="lk">'+it.c+'⭐</span>');
+      d.onclick=function(){if(!unlocked){toast("🔒 Unlock at "+it.c+"⭐ (you have "+stars+")");return;}sel[catKey]=it.e;optPicker(containerId,catKey,stars);updatePrev();};
+      el.appendChild(d);});}
+  function decorPicker(stars){var el=document.getElementById("decorPick");el.innerHTML="";
+    CATALOG.decor.forEach(function(it){var unlocked=stars>=it.c;var on=sel.decor.indexOf(it.e)>=0;var d=document.createElement("div");
+      d.className="opt sm"+(on?" sel":"")+(unlocked?"":" lock");d.innerHTML=it.e+(unlocked?"":'<span class="lk">'+it.c+'⭐</span>');
+      d.onclick=function(){if(!unlocked){toast("🔒 Unlock at "+it.c+"⭐ (you have "+stars+")");return;}var i=sel.decor.indexOf(it.e);if(i>=0)sel.decor.splice(i,1);else{if(sel.decor.length>=4){toast("Max 4 decor items");return;}sel.decor.push(it.e);}decorPicker(stars);updatePrev();};
+      el.appendChild(d);});}
+  function scenePicker(stars){var el=document.getElementById("bgPick");el.innerHTML="";
+    SCENES.forEach(function(sc){var unlocked=stars>=sc.c;var d=document.createElement("div");d.className="scene"+(sel.bg===sc.id?" sel":"")+(unlocked?"":" lock");d.style.background=sc.css;
+      d.innerHTML='<span class="sn">'+sc.n+(unlocked?"":" 🔒"+sc.c+"⭐")+'</span>';
+      d.onclick=function(){if(!unlocked){toast("🔒 Unlock at "+sc.c+"⭐");return;}sel.bg=sc.id;scenePicker(stars);updatePrev();};el.appendChild(d);});}
+  function creaturePicker(){var el=document.getElementById("creaturePick");el.innerHTML="";
+    CREATURES.forEach(function(c){var d=document.createElement("div");d.className="opt"+(sel.creature===c?" sel":"");d.textContent=c;d.onclick=function(){sel.creature=c;creaturePicker();updatePrev();};el.appendChild(d);});}
+  function colorPicker(){var el=document.getElementById("colorPick");el.innerHTML="";
+    COLORS.forEach(function(c){var d=document.createElement("div");d.className="sw"+(sel.color===c?" sel":"");d.style.background=c;d.onclick=function(){sel.color=c;colorPicker();updatePrev();};el.appendChild(d);});}
+  function updatePrev(){var fake={id:"prev",today:state.goal,pet:sel};document.getElementById("prevBox").innerHTML=petStageHTML(fake,true);}
+  function openCust(id){var p=findP(id);if(!p)return;custId=id;var pet=normPet(p.pet);
+    sel={creature:pet.creature,color:pet.color,name:pet.name,hat:pet.hat,face:pet.face,neck:pet.neck,item:pet.item,bg:pet.bg,decor:pet.decor.slice()};
+    document.getElementById("custHint").innerHTML="Editing <b>"+esc(p.name)+"</b>'s pet · you've earned <b>"+p.stars+"⭐</b> (unlocks are permanent, not spent).";
+    document.getElementById("petName").value=pet.name;
+    creaturePicker();colorPicker();optPicker("hatPick","hat",p.stars);optPicker("facePick","face",p.stars);optPicker("neckPick","neck",p.stars);optPicker("itemPick","item",p.stars);scenePicker(p.stars);decorPicker(p.stars);updatePrev();
+    custModal.classList.add("show");}
+  document.getElementById("petName").addEventListener("input",function(){sel.name=this.value;});
+  document.getElementById("custCancel").onclick=function(){custModal.classList.remove("show");};
+  document.getElementById("custSave").onclick=function(){var id=custId,nm=document.getElementById("petName").value.trim()||"My Pet";custModal.classList.remove("show");
+    syncedAction(function(){var p=findP(id);if(!p)return;p.pet={creature:sel.creature,color:sel.color,name:nm,hat:sel.hat,face:sel.face,neck:sel.neck,item:sel.item,bg:sel.bg,decor:sel.decor.slice()};bump();});toast("Pet saved! Looking fresh. ✨");};
+
+  // ===== theme modal =====
+  function renderThemeGrid(){var g=document.getElementById("themeGrid");g.innerHTML="";
+    for(var id in THEMES){if(!THEMES.hasOwnProperty(id))continue;(function(id){var t=THEMES[id];var d=document.createElement("div");d.className="themeopt"+(themeId===id?" sel":"");
+      d.style.background="linear-gradient(180deg,"+t.vars.panel2+","+t.vars.bg+")";
+      d.innerHTML='<div class="row"><span style="background:'+t.vars.aqua+'"></span><span style="background:'+t.vars.green+'"></span><span style="background:'+t.vars.gold+'"></span><span style="background:'+t.vars.pink+'"></span></div><div class="tn">'+t.n+'</div>';
+      d.onclick=function(){themeId=id;lsSet(TKEY,id);applyTheme(id);renderThemeGrid();};g.appendChild(d);})(id);}}
+  document.getElementById("themeBtn").onclick=function(){renderThemeGrid();document.getElementById("themeModal").classList.add("show");};
+  document.getElementById("themeClose").onclick=function(){document.getElementById("themeModal").classList.remove("show");};
+
+  // ===== onboarding / tour =====
+  var tourModal=document.getElementById("tourModal"), tourStep=0;
+  function renderTour(){var s=TOUR[tourStep];document.getElementById("tourEmoji").textContent=s.e;document.getElementById("tourTitle").textContent=s.t;document.getElementById("tourBody").innerHTML=s.b;
+    var dots=document.getElementById("tourDots");dots.innerHTML="";TOUR.forEach(function(_,i){var x=document.createElement("i");if(i===tourStep)x.className="on";dots.appendChild(x);});
+    document.getElementById("tourBack").style.visibility=tourStep===0?"hidden":"visible";
+    document.getElementById("tourNext").textContent=tourStep===TOUR.length-1?"Let's go! 💦":"Next";}
+  function openTour(){tourStep=0;renderTour();tourModal.classList.add("show");}
+  function closeTour(){tourModal.classList.remove("show");lsSet(OKEY,"1");}
+  document.getElementById("howBtn").onclick=openTour;
+  document.getElementById("tourSkip").onclick=closeTour;
+  document.getElementById("tourBack").onclick=function(){if(tourStep>0){tourStep--;renderTour();}};
+  document.getElementById("tourNext").onclick=function(){if(tourStep<TOUR.length-1){tourStep++;renderTour();}else closeTour();};
+
+  // join
+  var joinModal=document.getElementById("joinModal");
+  document.getElementById("joinBtn").onclick=function(){joinModal.classList.add("show");};
+  document.getElementById("joinCancel").onclick=function(){joinModal.classList.remove("show");};
+  document.getElementById("joinGo").onclick=function(){var c=document.getElementById("joinCode").value.trim();if(!c)return;joinModal.classList.remove("show");joinRoom(c);};
+
+  // effects
+  var fx=document.getElementById("fx");
+  function burst(emoji,big){var n=big?18:8;for(var i=0;i<n;i++){var s=document.createElement("div");s.className="burst";s.textContent=emoji;var a=Math.random()*Math.PI*2,r=80+Math.random()*(big?260:140);s.style.left=(50+(Math.random()*20-10))+"%";s.style.top=(50+(Math.random()*20-10))+"%";s.style.setProperty("--dx",(Math.cos(a)*r)+"px");s.style.setProperty("--dy",(Math.sin(a)*r-40)+"px");fx.appendChild(s);setTimeout(function(el){return function(){el.remove();};}(s),1000);}}
+  function droplets(id){var pet=document.getElementById("pet-"+id);if(!pet)return;var rc=pet.getBoundingClientRect();for(var i=0;i<7;i++){var s=document.createElement("div");s.className="burst";s.textContent="💧";s.style.left=(rc.left+rc.width/2)+"px";s.style.top=(rc.top+rc.height)+"px";s.style.setProperty("--dx",((Math.random()*60-30))+"px");s.style.setProperty("--dy",(-40-Math.random()*60)+"px");fx.appendChild(s);setTimeout(function(el){return function(){el.remove();};}(s),1000);}}
+  var toastEl=document.getElementById("toast"),toastT;
+  function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show");},1700);}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+  // joke ticker
+  var jb=document.getElementById("jokebar"),ji=Math.floor(Math.random()*JOKES.length);
+  function nextJoke(){jb.textContent="💬 "+JOKES[ji%JOKES.length];ji++;}nextJoke();setInterval(nextJoke,9000);
+
+  // auto day rollover (checks every 30s)
+  setInterval(function(){if(rollover()){document.getElementById("datesub").textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});renderChallenge();render();toast("🌅 New day! Pets are thirsty again — feed 'em!");}},30000);
+
+  // ===== live sync (Google Sheet via Apps Script) =====
+  var pollTimer=null, writeQueue=Promise.resolve();
+  function setDot(cls,txt){dot.className="dot"+(cls?" "+cls:"");if(txt!==undefined)syncText.textContent=txt;}
+  function liveOK(){dot.className="dot on";syncText.textContent="🌐 Live · synced to team Sheet";}
+  function syncedAction(mutate){
+    if(!GAS_URL){mutate();render();return;}
+    writeQueue=writeQueue.then(function(){return pullOnce(true).catch(function(){}).then(function(){mutate();lastAppliedVersion=state.version;return pushOnce();});});
+    mutate();render();
+  }
+  function pushOnce(){
+    if(!GAS_URL)return Promise.resolve();
+    return fetch(GAS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(state)})
+      .then(function(){lastAppliedVersion=state.version;liveOK();})
+      .catch(function(){setDot("warn","Live: saved locally, retrying…");});
+  }
+  function pullOnce(silent){
+    if(!GAS_URL)return Promise.resolve();
+    return fetch(GAS_URL,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("get "+r.status);return r.json();}).then(function(remote){
+      if(remote&&remote.version&&remote.version>=lastAppliedVersion){
+        if(remote.version>state.version||JSON.stringify(remote)!==JSON.stringify(state)){
+          state=migrate(remote);lastAppliedVersion=remote.version;rollover();goalNum.value=state.goal;render();saveLocal();
+        }
+      }
+      if(!silent)liveOK();
+    });
+  }
+  function startPolling(){if(pollTimer)clearInterval(pollTimer);pollTimer=setInterval(function(){pullOnce(true).catch(function(){setDot("warn","Live: reconnecting…");});},5000);}
+  function joinRoom(){toast("This board is fixed to your team Sheet.");}
+  function copyInvite(){toast("Just share the hosted link with your team 🔗");}
+  document.getElementById("goLive").onclick=function(){setDot("warn","Syncing…");pullOnce(false).then(function(){toast("Synced with the team! 🌊");}).catch(function(){setDot("err","Can't reach the team Sheet (network/permissions).");toast("Sync failed — playing locally.");});};
+  document.getElementById("goLive").textContent="🔄 Sync now";
+  document.getElementById("joinBtn").style.display="none";
+  copyInviteBtn.onclick=copyInvite; copyInviteBtn.style.display="none";
+  // auto-connect on load
+  setDot("warn","Connecting to team Sheet…");
+  pullOnce(false).then(startPolling).catch(function(){setDot("err","Can't reach the team Sheet — playing locally for now.");startPolling();});
+
+  renderChallenge();render();
+  if(!lsGet(OKEY))openTour();
+})();
+</script>
+</body>
+</html>
