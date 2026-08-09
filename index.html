@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydro Pets 💧🐙</title>
+<style>
+  :root{
+    --bg:#071a2c; --bg2:#0c2c47; --panel:#0f3050; --panel2:#123a5f;
+    --ink:#eaf6ff; --muted:#9fc3e0; --line:rgba(255,255,255,.10);
+    --aqua:#38d0ff; --aqua2:#0aa2e6; --gold:#ffd45e; --green:#38e0a6; --pink:#ff8fb1;
+    --shadow:0 12px 34px rgba(0,0,0,.42); --r:20px;
+    --font-title:'Pecita','Brush Script MT','Segoe Script',cursive;
+  }
+  @font-face{font-family:'Pecita';src:url('https://fontlibrary.org/assets/fonts/pecita/c7230bc2a72ad2313a2e2e515b0fd16a/71eb605b8f5b6d6eb29f103be94eed7a/PecitaBook.otf') format('opentype');font-weight:normal;font-style:normal;font-display:swap}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><path d='M22 34 L8 21 a7 7 0 1 1 14-8 a7 7 0 1 1 14 8 Z' fill='rgba(255,255,255,0.05)'/></svg>") repeat, radial-gradient(1200px 700px at 85% -12%, var(--bg2), var(--bg)) fixed;min-height:100vh;-webkit-font-smoothing:antialiased;transition:background .4s}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 90px;position:relative;z-index:2}
+  header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-bottom:10px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{font-size:48px;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+  h1{font-size:58px;margin:0;letter-spacing:1px;font-family:var(--font-title);color:var(--pink);line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.25),0 0 14px rgba(255,46,136,.55),0 0 30px rgba(18,214,198,.3)}
+  .tagline{font-family:var(--font-title);font-size:23px;color:var(--gold);margin-top:4px;letter-spacing:.5px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+  h2,.name,.tab,.lbtitle,.mascot h2,.sheet h3,#tourTitle,.status b,table.lb td b,.crown{font-family:var(--font-title)}
+  /* Pecita is a thin, tight script — size it up + open the spacing so it stays readable */
+  h2,.name,.tab,.lbtitle,.mascot h2,.sheet h3,#tourTitle,.status b,table.lb td b,.tagline{letter-spacing:.6px;line-height:1.25}
+  .name{font-size:28px!important;line-height:1.15}
+  .mascot h2{font-size:29px!important}
+  .lbtitle{font-size:27px!important}
+  .sheet h3{font-size:30px!important}
+  #tourTitle{font-size:33px!important}
+  .status b{font-size:20px}
+  table.lb td b{font-size:21px}
+  .sub{color:var(--muted);font-size:13px;margin-top:2px}
+  .hctrl{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{border:0;cursor:pointer;font-weight:800;font-size:14px;border-radius:12px;padding:10px 14px;color:#04263a;
+    background:linear-gradient(180deg,var(--aqua),var(--aqua2));box-shadow:var(--shadow);transition:transform .08s, filter .15s}
+  .btn:hover{filter:brightness(1.07)} .btn:active{transform:translateY(1px) scale(.98)}
+  .btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+  .btn.small{padding:7px 10px;font-size:12.5px;border-radius:10px}
+
+  .tabs{display:flex;gap:8px;margin:6px 0 14px}
+  .tab{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-weight:800;padding:9px 16px;border-radius:12px;font-size:14px;transition:.12s}
+  .tab.active{background:linear-gradient(180deg,var(--aqua),var(--aqua2));color:#04263a;border-color:transparent}
+  .view{display:none} .view.active{display:block}
+
+  .goalcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .gc-main{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .gc-main .lab{margin:0}
+  .gnum{width:52px}
+  .dotdiv{opacity:.4;font-weight:800}
+  .goaltot{margin-left:auto;font-weight:800;color:var(--aqua);font-size:15px;background:rgba(56,208,255,.12);padding:4px 10px;border-radius:10px}
+  .ghint{font-size:12px;color:var(--muted);margin-top:9px}
+  .ownset{font-size:10px;color:var(--gold);border:1px solid rgba(255,210,63,.4);border-radius:8px;padding:1px 5px;margin-left:5px;white-space:nowrap}
+  .goalcard .lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-right:2px}
+  .chip{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:13px;transition:.12s}
+  .chip:hover{transform:translateY(-2px)} .chip.sel{background:linear-gradient(180deg,var(--aqua),var(--aqua2));color:#04263a;border-color:transparent}
+  .goalcard input[type=number]{width:52px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-weight:800;font-size:15px;text-align:center;border-radius:10px;padding:6px;outline:none}
+  .goalcard select{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 9px;font-weight:700;font-size:13px;outline:none}
+  .sep{width:1px;height:26px;background:var(--line)}
+
+  .syncbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#7a8aa0;display:inline-block;margin-right:7px;vertical-align:middle}
+  .dot.on{background:var(--green);box-shadow:0 0 10px var(--green)} .dot.warn{background:var(--gold)} .dot.err{background:var(--pink)}
+  .syncbar .status{font-size:13px;color:var(--muted)} .syncbar .right{display:flex;gap:8px;flex-wrap:wrap}
+  .code{font-family:ui-monospace,Menlo,monospace;background:rgba(255,255,255,.08);padding:2px 8px;border-radius:8px;color:var(--ink);font-weight:700}
+
+  .challenge{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,rgba(255,212,94,.16),rgba(56,224,166,.10));border:1px solid var(--line);border-radius:14px;padding:11px 15px;margin-bottom:14px}
+  .challenge .ci{font-size:26px} .challenge .ct b{color:var(--gold)} .challenge .ct{font-size:13.5px;color:var(--ink)} .challenge small{color:var(--muted)}
+
+  .mascot{display:flex;align-items:center;gap:18px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .mascot .whale{font-size:60px;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+  .mascot .m-body{flex:1} .mascot h2{margin:0 0 4px;font-size:17px} .mascot .m-quip{color:var(--muted);font-size:13px;min-height:18px}
+  .thermo{height:14px;border-radius:999px;background:rgba(255,255,255,.10);margin-top:10px;overflow:hidden}
+  .thermo > i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--aqua),var(--green));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .mascot .m-stats{font-size:12px;color:var(--muted);margin-top:6px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .12s}
+  .card.mine{border-color:var(--aqua);box-shadow:0 0 0 2px rgba(56,208,255,.4),var(--shadow)}
+  .youtag{font-size:10px;font-weight:800;letter-spacing:1px;background:var(--aqua);color:#04263a;border-radius:6px;padding:1px 6px;vertical-align:middle;margin-left:6px}
+  .card:hover{transform:translateY(-3px)} .card.thriving{box-shadow:0 0 0 2px var(--green), var(--shadow)}
+  .crown{position:absolute;top:10px;right:12px;font-size:22px;z-index:5}
+  .who{display:flex;align-items:center;gap:10px}
+  .name{font-weight:800;font-size:15.5px;line-height:1.1} .lvl{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .badges{margin-top:4px;font-size:13px;min-height:16px;letter-spacing:1px}
+
+  .stage{position:relative;height:172px;margin:6px 0 6px;display:grid;place-items:center;border-radius:16px;overflow:hidden}
+  .aura{position:absolute;width:120px;height:120px;border-radius:50%;filter:blur(6px);opacity:.25;transition:opacity .5s, transform .5s}
+  .petrig{position:relative;z-index:2;display:inline-grid;place-items:center;line-height:1}
+  .pet{font-size:1em;position:relative;z-index:2;line-height:1;animation:wob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+  .pet .csvg{display:block;width:1em;height:1em;overflow:visible;animation:breathe 2.9s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+  .pet .emo{display:block;font-size:1em;line-height:1}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite;animation-delay:var(--bd,0s)}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+  .opt.anim{padding:2px}.opt.anim .csvg{width:34px;height:34px}
+  .pickmore{flex-basis:100%;font-size:11px;color:var(--muted);text-align:center;letter-spacing:.5px;margin:4px 0 2px}
+  .cmini{display:inline-block;vertical-align:middle}.cmini .csvg{width:1.3em;height:1.3em;vertical-align:middle}.cmini .emo{display:inline}
+  @keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-4px)}}
+  .pet.happy{animation:hop .5s ease}
+  @keyframes hop{30%{transform:translateY(-22px) scale(1.08)}60%{transform:translateY(0) scale(.97)}}
+  /* accessories are sized in em + anchored to the rig, so they scale with the pet and sit on the head */
+  .hat{position:absolute;z-index:4;left:50%;top:6%;transform:translate(-50%,-58%);font-size:.5em;pointer-events:none}
+  .face{position:absolute;z-index:4;left:50%;top:33%;transform:translate(-50%,-50%);font-size:.4em;pointer-events:none}
+  .neck{position:absolute;z-index:3;left:50%;top:73%;transform:translate(-50%,-50%);font-size:.38em;pointer-events:none}
+  .held{position:absolute;z-index:4;right:-10%;bottom:4%;font-size:.44em;pointer-events:none}
+  .held.heldsvg{right:-16%;bottom:-2%;font-size:.5em}
+  .held svg{display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+  .decor{position:absolute;z-index:1;font-size:22px;opacity:.92}
+  .sparkle{position:absolute;z-index:4;font-size:15px;top:40px;left:50%;transform:translateX(-50%);animation:spin 3.5s linear infinite}
+  @keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+  .rainbow{animation:hue 5s linear infinite} @keyframes hue{to{filter:hue-rotate(360deg)}}
+  .mood{position:absolute;z-index:4;right:12px;top:8px;font-size:24px}
+  .speech{position:absolute;z-index:5;left:50%;top:2px;transform:translateX(-50%);background:#fff;color:#0b2740;font-size:11px;font-weight:700;padding:4px 9px;border-radius:12px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.25);opacity:0;transition:.2s}
+  .speech.show{opacity:1;top:-6px}
+  .speech:after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#fff}
+
+  .hyd{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+  .hyd .bar{flex:1;height:12px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden}
+  .hyd .bar > i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--aqua),var(--aqua2));transition:width .5s}
+  .hyd .num{font-size:13px;font-weight:800;color:var(--muted)} .hyd .num b{color:var(--ink);font-size:16px}
+  .status{font-size:12px;color:var(--muted);text-align:center;min-height:16px;margin-bottom:8px}
+  .stars{text-align:center;font-size:13px;letter-spacing:1px;min-height:18px}
+  .cardbtns{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap} .cardbtns .btn{flex:1} .icobtn{flex:0 0 auto!important;padding:7px 9px}
+
+  .addrow{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .addrow input{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--ink);font-size:14px;outline:none;min-width:190px}
+  .addrow input:focus{border-color:var(--aqua)}
+
+  .lbctrl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .lbwrap{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:8px;box-shadow:var(--shadow)}
+  .lbtitle{padding:12px 12px 6px;font-size:15px;font-weight:800;color:var(--ink)} .lbsub{padding:0 12px 10px;color:var(--muted);font-size:12.5px}
+  table.lb{width:100%;border-collapse:collapse}
+  table.lb th,table.lb td{text-align:left;padding:11px 12px;font-size:14px;border-top:1px solid var(--line)}
+  table.lb th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px;border-top:0}
+  table.lb td.r{text-align:right;font-variant-numeric:tabular-nums} table.lb .rk{font-size:16px;width:34px}
+  table.lb tr.me{background:rgba(56,208,255,.08)}
+  .pill{display:inline-block;background:rgba(255,255,255,.08);border-radius:999px;padding:2px 9px;font-weight:800;font-size:13px}
+  .barmini{height:8px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:5px}
+  .barmini>i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--green))}
+  .empty{padding:26px 12px;text-align:center;color:var(--muted)}
+
+  .jokebar{margin-top:22px;text-align:center;color:var(--muted);font-size:13px;font-style:italic;min-height:20px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:14px;line-height:1.6}
+
+  .modal{position:fixed;inset:0;background:rgba(3,12,22,.6);backdrop-filter:blur(3px);display:none;place-items:center;z-index:70;padding:16px}
+  .modal.show{display:grid}
+  .sheet{width:min(560px,96vw);max-height:90vh;overflow:auto;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+  .sheet h3{margin:0 0 4px;font-size:19px} .sheet .hint{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+  .field{margin:14px 0} .field label{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px}
+  .field.two{display:flex;gap:14px}.field.two>div{flex:1}.field.two select{width:100%}
+  .field input[type=text]{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--ink);font-size:15px;outline:none}
+  .picker{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{position:relative;cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 10px;font-size:24px;line-height:1;transition:.12s}
+  .opt.sm{font-size:20px} .opt:hover{transform:translateY(-2px)} .opt.sel{border-color:var(--aqua);box-shadow:0 0 0 2px rgba(56,208,255,.35)}
+  .accstyles,.acccolors{display:flex;flex-wrap:wrap;gap:7px}
+  .acccolors{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+  .opt.accopt{width:42px;height:42px;display:grid;place-items:center;padding:2px}
+  .opt.accopt svg{width:32px;height:32px;display:block}
+  .opt.accopt .noneic{font-size:16px;opacity:.6}
+  .sw.sm{width:24px;height:24px;border-radius:7px}
+  .opt.lock{filter:grayscale(.6) brightness(.6);cursor:not-allowed} .opt .lk{position:absolute;right:-4px;bottom:-6px;font-size:9px;font-weight:800;background:#04263a;color:var(--gold);border-radius:8px;padding:1px 4px}
+  .sw{width:34px;height:34px;border-radius:10px;border:2px solid rgba(255,255,255,.25);cursor:pointer;transition:.12s} .sw.sel{border-color:#fff;transform:scale(1.1)}
+  .scene{position:relative;width:80px;height:48px;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid transparent}
+  .scene.sel{border-color:#fff} .scene.lock{filter:grayscale(.4) brightness(.65);cursor:not-allowed}
+  .scene .sn{position:absolute;left:5px;bottom:3px;font-size:9px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+  .sheet .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+  .prevbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;height:120px;position:relative;display:grid;place-items:center;overflow:hidden;margin-bottom:6px}
+
+  /* theme swatches */
+  .themegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+  .themeopt{cursor:pointer;border:2px solid transparent;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+  .themeopt.sel{border-color:#fff}
+  .themeopt .row{display:flex;gap:5px} .themeopt .row span{width:20px;height:20px;border-radius:6px}
+  .themeopt .tn{font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+
+  /* onboarding */
+  .tourdots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+  .tourdots i{width:8px;height:8px;border-radius:50%;background:var(--line)} .tourdots i.on{background:var(--aqua)}
+  .tourbig{font-size:52px;text-align:center;margin:6px 0 10px}
+
+  .fx{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+  .burst{position:absolute;font-size:24px;animation:pop 1s ease-out forwards}
+  @keyframes pop{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2);opacity:0}}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:12px 18px;border-radius:14px;box-shadow:var(--shadow);font-weight:700;z-index:90;transition:.25s;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* ===== Love Island villa background ===== */
+  .villabg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .villabg .scrim{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,transparent 40%,rgba(0,0,0,.28) 100%)}
+  .villabg .pool{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,rgba(56,208,255,.22),rgba(10,120,180,.34));border-top:2px solid rgba(255,255,255,.18);filter:blur(.3px)}
+  .villabg .pool:before{content:"";position:absolute;top:-6px;left:-50%;width:200%;height:14px;background:rgba(255,255,255,.16);border-radius:44%;animation:wave 7s linear infinite}
+  .villabg .sun{position:absolute;top:4%;right:9%;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff2c2,#ffb36b);opacity:.5;filter:blur(1px);box-shadow:0 0 90px 40px rgba(255,180,110,.30);animation:sunpulse 8s ease-in-out infinite}
+  @keyframes sunpulse{50%{transform:scale(1.06);opacity:.62}}
+  .villabg .palm{position:absolute;bottom:-18px;font-size:160px;opacity:.15;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transform-origin:bottom center;animation:palmsway 6s ease-in-out infinite}
+  .villabg .palm.l{left:-26px} .villabg .palm.r{right:-26px;transform:scaleX(-1);animation-delay:1.2s}
+  @keyframes palmsway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+  .villabg .palm.r{}
+  .villabg .ring{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);font-size:120px;opacity:.10}
+  .villabg .heart{position:absolute;bottom:-40px;font-size:24px;opacity:0;animation:floatUp linear infinite}
+  @keyframes floatUp{0%{transform:translateY(0) scale(.5) rotate(0);opacity:0}12%{opacity:.55}90%{opacity:.35}100%{transform:translateY(-108vh) scale(1.05) rotate(18deg);opacity:0}}
+
+  /* ===== Love Island water bottle ===== */
+  .hydrow{display:flex;align-items:center;gap:16px;margin:6px 0 4px}
+  .hydinfo{flex:1;min-width:0}
+  .hydinfo .num{font-size:14px;font-weight:800;color:var(--muted)} .hydinfo .num b{color:var(--ink);font-size:22px}
+  .hydinfo .oz{font-size:12px;color:var(--muted);margin-top:1px}
+  .hydinfo .stars{text-align:left;margin-top:5px;font-size:13px;letter-spacing:1px;min-height:18px}
+  .libottle{position:relative;width:56px;height:138px;flex:0 0 auto;animation:sway 4.5s ease-in-out infinite;transform-origin:bottom center;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+  @keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+  .libottle .cap{position:absolute;top:0;left:50%;transform:translateX(-50%);width:24px;height:14px;border-radius:6px 6px 3px 3px;z-index:4;box-shadow:0 2px 4px rgba(0,0,0,.35),inset 0 -2px 0 rgba(0,0,0,.15)}
+  .libottle .collar{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:30px;height:7px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.2));border-radius:4px;z-index:3}
+  .libottle .glass{position:absolute;top:17px;left:3px;right:3px;bottom:0;border:2px solid rgba(255,255,255,.6);border-radius:9px 9px 20px 20px;overflow:hidden;background:linear-gradient(100deg,rgba(255,255,255,.05),rgba(255,255,255,.26) 45%,rgba(255,255,255,.05));box-shadow:inset 0 0 14px rgba(255,255,255,.3)}
+  .libottle .glass:after{content:"";position:absolute;top:6px;left:9px;width:6px;height:70%;border-radius:6px;background:rgba(255,255,255,.35)} /* shine streak */
+  .libottle .water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,rgba(120,214,255,.75),rgba(30,150,220,.92));transition:height .6s cubic-bezier(.2,.8,.2,1)}
+  .libottle .wave{position:absolute;top:-9px;left:-50%;width:200%;height:18px;background:rgba(255,255,255,.4);border-radius:44%;animation:wave 3.4s linear infinite}
+  .libottle .wave.w2{top:-6px;opacity:.5;animation-duration:5s;animation-direction:reverse}
+  @keyframes wave{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  .libottle .bub{position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.75);opacity:0;animation:bubrise 3s ease-in infinite}
+  .libottle .bub.b1{left:14px;animation-delay:.3s} .libottle .bub.b2{left:28px;animation-delay:1.3s} .libottle .bub.b3{left:40px;animation-delay:2.1s}
+  @keyframes bubrise{0%{transform:translateY(0);opacity:0}20%{opacity:.85}100%{transform:translateY(-78px);opacity:0}}
+  .libottle .lilabel{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;font-family:var(--font-title);color:#ff2e88;font-size:24px;font-weight:700;letter-spacing:1px;white-space:nowrap;z-index:5;text-shadow:0 1px 1px rgba(255,255,255,.75),0 0 3px rgba(255,255,255,.6)}
+  .libottle.full .cap{animation:capbob 1.2s ease-in-out infinite}
+  @keyframes capbob{50%{transform:translateX(-50%) translateY(-3px)}}
+
+  .card.thriving:before{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite;pointer-events:none;z-index:6}
+  @keyframes shine{0%,100%{left:-70%}50%{left:130%}}
+
+  /* ===== Out of office / sleep ===== */
+  .card.ooo{filter:saturate(.5) brightness(.82)}
+  .card.ooo .libottle{animation:none}
+  .stage.sleepstage{background-blend-mode:multiply}
+  .petrig.sleeping .pet{animation:snooze 4s ease-in-out infinite!important}
+  .petrig.sleeping .eyes{animation:none!important;transform:scaleY(.12)}
+  .petrig.sleeping .csvg{animation:none!important}
+  @keyframes snooze{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(-5deg) translateY(3px)}}
+  .zzz{position:absolute;z-index:5;right:18px;top:6px;font-size:22px;animation:zzzfloat 2.6s ease-in-out infinite}
+  .zzz.vac{right:auto;left:14px;top:8px;font-size:22px;animation:bob 3s ease-in-out infinite}
+  @keyframes zzzfloat{0%{opacity:0;transform:translateY(6px) scale(.7)}30%{opacity:1}100%{opacity:0;transform:translateY(-18px) scale(1.1)}}
+  .ooo-tag{font-size:12px;opacity:.85;margin-left:4px}
+
+  /* ===== weekly winner banner ===== */
+  .winner{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:12px 16px;border-radius:16px;
+    background:linear-gradient(100deg,rgba(255,210,63,.18),rgba(255,46,136,.14));border:1px solid rgba(255,210,63,.4);
+    box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  .winner .wc{font-size:34px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3));animation:bob 3s ease-in-out infinite}
+  .winner .wtitle{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  .winner .wname{font-family:var(--font-title);font-size:24px;color:var(--gold);line-height:1.15}
+  .winner .wname small{color:var(--muted);font-size:13px}
+  .winner .wsub{font-size:12px;color:var(--muted);margin-top:1px}
+
+  /* ===== 7-day sparkline ===== */
+  .sparkwrap{margin-top:8px}
+  .spark{display:flex;align-items:flex-end;gap:3px;height:26px}
+  .spark .sb{flex:1;background:rgba(255,255,255,.16);border-radius:3px 3px 0 0;min-height:3px;transition:height .45s cubic-bezier(.2,.8,.2,1)}
+  .spark .sb.hit{background:linear-gradient(180deg,var(--aqua),var(--aqua2));box-shadow:0 0 6px var(--aqua)}
+  .spark .sb.off{background:repeating-linear-gradient(45deg,rgba(255,255,255,.10),rgba(255,255,255,.10) 3px,rgba(255,255,255,.03) 3px,rgba(255,255,255,.03) 6px)}
+
+  /* ===== day off / weekend banner ===== */
+  .offbanner{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:12px 16px;border-radius:16px;
+    background:linear-gradient(100deg,rgba(56,208,255,.16),rgba(124,240,214,.14));border:1px solid rgba(56,208,255,.35);box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  .offbanner .oc{font-size:32px;animation:bob 3s ease-in-out infinite}
+  .offbanner .otitle{font-family:var(--font-title);font-size:22px;color:var(--aqua);line-height:1.15}
+  .offbanner .osub{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .sparklab{display:block;font-size:10px;letter-spacing:.5px;color:var(--muted);margin-top:3px}
+
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="villabg" id="villabg">
+  <div class="sun"></div>
+  <div class="palm l">🌴</div>
+  <div class="palm r">🌴</div>
+  <div class="ring">🩷</div>
+  <div class="pool"></div>
+  <div class="scrim"></div>
+</div>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">🌴</div>
+      <div><h1>Hydro Pets</h1><div class="tagline">☀️ The Villa hydration games 🐙💕</div><div class="sub" id="datesub"></div></div>
+    </div>
+    <div class="hctrl">
+      <button class="btn ghost small" id="howBtn">❓ How to play</button>
+      <button class="btn ghost small" id="themeBtn">🎨 Theme</button>
+      <button class="btn ghost small" id="dayOffBtn">🏖️ Day off</button>
+      <button class="btn ghost small" id="resetDay">New day</button>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="pets">🐾 Pets</div>
+    <div class="tab" data-tab="board">🏆 Leaderboards</div>
+  </div>
+
+  <div class="syncbar">
+    <div class="status"><span class="dot" id="dot"></span><span id="syncText">Local mode — playing on this screen only</span></div>
+    <div class="right">
+      <button class="btn small" id="goLive">🌐 Go live (shared)</button>
+      <button class="btn ghost small" id="joinBtn">Join with code</button>
+      <button class="btn ghost small" id="copyInvite" style="display:none">📋 Copy invite</button>
+    </div>
+  </div>
+
+  <div class="view active" id="view-pets">
+    <div class="challenge"><div class="ci" id="chIcon">🎯</div><div class="ct"><b>Today's challenge:</b> <span id="chText"></span> <br><small id="chSub"></small></div></div>
+    <div class="mascot">
+      <div class="whale" id="mascotEmoji">🐙</div>
+      <div class="m-body"><h2 id="mascotName">Squido, the villa octopus 🐙</h2><div class="m-quip" id="mascotQuip"></div>
+        <div class="thermo"><i id="thermoFill"></i></div><div class="m-stats" id="mascotStats"></div></div>
+    </div>
+    <div class="offbanner" id="offBanner" style="display:none"></div>
+    <div class="winner" id="winnerBanner" style="display:none"></div>
+    <div class="grid" id="grid"></div>
+    <div class="addrow"><input id="newName" type="text" placeholder="Add a teammate…" maxlength="18"><button class="btn" id="addBtn">+ Add teammate</button></div>
+    <div class="jokebar" id="jokebar"></div>
+    <footer>Drink a bottle → tap <b>💧 Feed</b> → your pet perks up &amp; earns a ⭐. Hit the goal to <b>THRIVE</b>. Tap <b>🎨</b> to dress your pet &amp; unlock new gear.</footer>
+  </div>
+
+  <div class="view" id="view-board">
+    <div class="lbctrl" id="lbctrl">
+      <div class="chip sel" data-period="daily">📅 Daily</div>
+      <div class="chip" data-period="weekly">🗓️ Weekly</div>
+      <div class="chip" data-period="monthly">📆 Monthly</div>
+    </div>
+    <div class="lbwrap">
+      <div class="lbtitle" id="lbTitle"></div><div class="lbsub" id="lbSub"></div>
+      <table class="lb"><thead><tr><th>#</th><th>Teammate</th><th>Pet</th><th class="r">Bottles</th><th class="r">Oz</th></tr></thead><tbody id="lbBody"></tbody></table>
+      <div class="empty" id="lbEmpty" style="display:none">No sips logged in this window yet. Be the first! 💧</div>
+    </div>
+    <footer>Weekly = Mon–today · Monthly = this calendar month · Quarterly = this calendar quarter.</footer>
+  </div>
+</div>
+
+<!-- customize modal -->
+<div class="modal" id="custModal"><div class="sheet">
+  <h3>Customize your Hydro Pet 🎨</h3>
+  <div class="hint" id="custHint"></div>
+  <div class="prevbox" id="prevBox"></div>
+  <div class="field"><label>Pet name</label><input type="text" id="petName" maxlength="20" placeholder="Sir Sips-a-lot"></div>
+  <div class="field"><label>Creature</label><div class="picker" id="creaturePick"></div></div>
+  <div class="field"><label>Face style</label><div class="picker" id="faceStylePick"></div></div>
+  <div class="field"><label>Aura color</label><div class="picker" id="colorPick"></div></div>
+  <div class="field"><label>Hat</label><div class="picker" id="hatPick"></div></div>
+  <div class="field"><label>Glasses / face</label><div class="picker" id="facePick"></div></div>
+  <div class="field"><label>Neckwear</label><div class="picker" id="neckPick"></div></div>
+  <div class="field"><label>Held item</label><div class="picker" id="itemPick"></div></div>
+  <div class="field two">
+    <div><label>Daily goal (this pet)</label><select id="custGoal"><option value="">Team default</option><option value="1">1 bottle</option><option value="2">2 bottles</option><option value="3">3 bottles</option><option value="4">4 bottles</option><option value="5">5 bottles</option><option value="6">6 bottles</option><option value="8">8 bottles</option></select></div>
+    <div><label>Bottle size (this pet)</label><select id="custOz"><option value="">Team default</option><option value="12">12 oz</option><option value="16">16 oz</option><option value="20">20 oz</option><option value="24">24 oz</option><option value="30">30 oz</option><option value="32">32 oz</option><option value="40">40 oz</option></select></div>
+  </div>
+  <div class="field"><label>Background scene</label><div class="picker" id="bgPick"></div></div>
+  <div class="field"><label>Room decor (pick up to 4)</label><div class="picker" id="decorPick"></div></div>
+  <div class="actions"><button class="btn ghost" id="custCancel">Cancel</button><button class="btn" id="custSave">Save pet</button></div>
+</div></div>
+
+<!-- theme modal -->
+<div class="modal" id="themeModal"><div class="sheet">
+  <h3>Pick a color theme 🎨</h3>
+  <div class="hint">Your personal look for this device. Everyone can choose their own.</div>
+  <div class="themegrid" id="themeGrid"></div>
+  <div class="actions"><button class="btn" id="themeClose">Done</button></div>
+</div></div>
+
+<!-- how-to / onboarding modal -->
+<div class="modal" id="tourModal"><div class="sheet">
+  <div class="tourbig" id="tourEmoji">💧</div>
+  <h3 id="tourTitle"></h3>
+  <div class="hint" id="tourBody" style="font-size:14px;color:var(--ink)"></div>
+  <div class="tourdots" id="tourDots"></div>
+  <div class="actions">
+    <button class="btn ghost" id="tourSkip">Skip</button>
+    <button class="btn ghost" id="tourBack">Back</button>
+    <button class="btn" id="tourNext">Next</button>
+  </div>
+</div></div>
+
+<!-- join modal -->
+<div class="modal" id="joinModal"><div class="sheet">
+  <h3>Join a shared board 🌐</h3>
+  <div class="hint">Paste the room code a teammate shared. Your board will sync live with theirs.</div>
+  <div class="field"><label>Room code</label><input type="text" id="joinCode" placeholder="e.g. 4f8a…"></div>
+  <div class="actions"><button class="btn ghost" id="joinCancel">Cancel</button><button class="btn" id="joinGo">Join</button></div>
+</div></div>
+
+<div class="fx" id="fx"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY="hydro-pets-v3", TKEY="hydro-pets-theme", OKEY="hydro-pets-onboarded";
+  var GAS_URL="https://script.google.com/macros/s/AKfycbzBiEW2eVeH6EhJrCQlo8M5P4dRYSE4nGxr_r29w0_VoWBblW5MssugNethP5tPmm6BOQ/exec"; // team Google Sheet backend
+  function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+
+  var CREATURES=["🦁","🐯","🐵","🐨","🦊","🐰","🐷","🐮","🐱","🐶","🐼","🐹","🐭","🐻","🦄","🐸","🐥","🦉","🐧","🦆","🐢","🐬","🐳","🦈","🐙","🦦","🦥","🦜","🐒","🦩","🦔","🐛","🐍"];
+  var COLORS=["#38d0ff","#38e0a6","#ffd45e","#ff8fb1","#b28bff","#ff9e57","#6ee7ff","#9be15d","#ff6b6b","#f2f2f2"];
+  var PETNAMES=["Sir Sips-a-lot","Bubbles","Splashy","Captain Gulp","Drippy","Aqua","H2Whoa","Puddles","Nessie Jr.","Wetzel","Mister Moist","Guzzler","Tide Pod (legally distinct)","Sploosh","Damp Kevin"];
+  var BLUE_NAMES=["Duke","Logan","Charlie","Joey"];
+  function nameColor(p){if(p&&p.nameColor)return p.nameColor;return (p&&BLUE_NAMES.indexOf(p.name)>=0)?"#2f7dd6":"#ff2e88";}
+
+  // ===== animated SVG creatures + fitted SVG accessories =====
+  function shade(hex,amt){hex=(hex||"#38d0ff").replace("#","");if(hex.length===3)hex=hex.split("").map(function(x){return x+x;}).join("");
+    var r=parseInt(hex.substr(0,2),16),g=parseInt(hex.substr(2,2),16),b=parseInt(hex.substr(4,2),16);
+    function ad(v){return Math.max(0,Math.min(255,Math.round(v+amt*255)));}
+    return "#"+[ad(r),ad(g),ad(b)].map(function(v){return ("0"+v.toString(16)).slice(-2);}).join("");}
+  function pcol(c){c=c||"#38d0ff";return {body:c,belly:shade(c,.30),ear:shade(c,-.20),nose:"#4a3b3b",eye:""};}
+  var CUR_FS="cute";
+  var CUR_MOOD="mid";
+  var FACE_STYLES=[{id:"cute",label:"Cute"},{id:"sparkle",label:"Sparkly"},{id:"happy",label:"Happy"},{id:"wink",label:"Wink"},{id:"cool",label:"Cool"}];
+  function _eyes(ir){ir=ir||"";
+    if(CUR_FS==="happy")return '<g class="eyes"><path d="M33 56 q6 -7 12 0" stroke="#20232a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M55 56 q6 -7 12 0" stroke="#20232a" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>';
+    if(CUR_FS==="wink")return '<g class="eyes"><ellipse cx="39" cy="53" rx="6.3" ry="7.4" fill="#fff"/><circle cx="40.5" cy="55" r="3.1" fill="#20232a"/><circle cx="42" cy="53.4" r="1" fill="#fff"/><path d="M55 55 q6 -6 12 0" stroke="#20232a" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>';
+    if(CUR_FS==="cool")return '<g class="eyes"><rect x="33" y="51.5" width="12" height="5.5" rx="2.6" fill="#20232a"/><rect x="55" y="51.5" width="12" height="5.5" rx="2.6" fill="#20232a"/><circle cx="35.5" cy="57" r="1.6" fill="#20232a"/><circle cx="57.5" cy="57" r="1.6" fill="#20232a"/></g>';
+    if(CUR_FS==="sparkle"){var gi=ir?'<circle cx="40.5" cy="55" r="4.6" fill="'+ir+'"/><circle cx="62.5" cy="55" r="4.6" fill="'+ir+'"/>':'';
+      return '<g class="eyes"><ellipse cx="40" cy="54" rx="7.6" ry="9" fill="#fff"/><ellipse cx="62" cy="54" rx="7.6" ry="9" fill="#fff"/>'+gi+'<circle cx="40.5" cy="55.5" r="4.3" fill="#20232a"/><circle cx="62.5" cy="55.5" r="4.3" fill="#20232a"/><circle cx="43" cy="52.5" r="1.9" fill="#fff"/><circle cx="65" cy="52.5" r="1.9" fill="#fff"/><circle cx="38.3" cy="57.5" r="1.1" fill="#fff"/><circle cx="60.3" cy="57.5" r="1.1" fill="#fff"/></g>';}
+    var iris=ir?'<circle cx="40.5" cy="55" r="4.3" fill="'+ir+'"/><circle cx="62.5" cy="55" r="4.3" fill="'+ir+'"/>':'';
+    return '<g class="eyes"><ellipse cx="39" cy="53" rx="6.3" ry="7.4" fill="#fff"/><ellipse cx="61" cy="53" rx="6.3" ry="7.4" fill="#fff"/>'+iris+'<circle cx="40.5" cy="55" r="3.1" fill="#20232a"/><circle cx="62.5" cy="55" r="3.1" fill="#20232a"/><circle cx="42" cy="53.4" r="1" fill="#fff"/><circle cx="64" cy="53.4" r="1" fill="#fff"/></g>';}
+  function _cheeks(){return '<circle cx="30" cy="64" r="4.3" fill="#ff9bb0" opacity=".5"/><circle cx="70" cy="64" r="4.3" fill="#ff9bb0" opacity=".5"/>';}
+  function _mouth(col){col=col||"#4a3b3b";var M=CUR_MOOD;
+    if(M==="thrive")return '<path d="M40 60 q10 12 20 0 z" fill="#c0405e" stroke="'+col+'" stroke-width="1.4" stroke-linejoin="round"/><path d="M45 65 q5 3 10 0" fill="#ff9bb0"/>';
+    if(M==="high")return '<path d="M50 61 q-5 5 -9 2 M50 61 q5 5 9 2" stroke="'+col+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+    if(M==="low")return '<path d="M43 65 q7 -4 14 0" stroke="'+col+'" stroke-width="1.7" fill="none" stroke-linecap="round"/>';
+    if(M==="dry")return '<path d="M41 66 q9 -7 18 0" stroke="'+col+'" stroke-width="1.9" fill="none" stroke-linecap="round"/>';
+    return '<path d="M42 63 q8 3 16 0" stroke="'+col+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>';}
+  function _moodMouth(cx,cy,w,col){col=col||"#20232a";var M=CUR_MOOD,h;
+    if(M==="thrive")return '<path d="M'+(cx-w)+' '+cy+' Q'+cx+' '+(cy+w*0.95)+' '+(cx+w)+' '+cy+' Z" fill="#c0405e" stroke="'+col+'" stroke-width="1.4" stroke-linejoin="round"/>';
+    if(M==="high")h=w*0.55;else if(M==="mid")h=w*0.28;else if(M==="low")h=-w*0.28;else h=-w*0.55;
+    return '<path d="M'+(cx-w)+' '+cy+' Q'+cx+' '+(cy+h)+' '+(cx+w)+' '+cy+'" stroke="'+col+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>';}
+  function noseP(P){return '<path d="M50 60 l-4 -3.5 h8 z" fill="'+(P.nose||"#4a3b3b")+'"/>'+_mouth(P.nose);}
+  function _bignose(P){var n=P.nose||"#3a2b2b";return '<ellipse cx="50" cy="60" rx="5.5" ry="4.6" fill="'+n+'"/><path d="M50 64 v5" stroke="'+n+'" stroke-width="1.4"/>'+_mouth(n);}
+  function _whisk(P){return '<g stroke="'+shade(P.body,-.2)+'" stroke-width="1.1" stroke-linecap="round" opacity=".55"><path d="M18 60 h13 M18 64 h13 M82 60 h-13 M82 64 h-13"/></g>';}
+  function headP(P){return '<ellipse cx="50" cy="55" rx="31" ry="29" fill="'+P.body+'"/><ellipse cx="50" cy="61" rx="18" ry="15" fill="'+P.belly+'"/>';}
+  function earTri(P){return '<path d="M26 42 L21 13 L44 31 Z" fill="'+P.body+'"/><path d="M74 42 L79 13 L56 31 Z" fill="'+P.body+'"/><path d="M28 38 L25 21 L39 32 Z" fill="'+P.ear+'"/><path d="M72 38 L75 21 L61 32 Z" fill="'+P.ear+'"/>';}
+  function earBigTri(P){return '<path d="M24 44 L10 8 L46 30 Z" fill="'+P.body+'"/><path d="M76 44 L90 8 L54 30 Z" fill="'+P.body+'"/><path d="M27 40 L17 16 L42 31 Z" fill="'+P.ear+'"/><path d="M73 40 L83 16 L58 31 Z" fill="'+P.ear+'"/>';}
+  function earFloppy(P){return '<ellipse cx="20" cy="52" rx="9" ry="18" fill="'+P.ear+'"/><ellipse cx="80" cy="52" rx="9" ry="18" fill="'+P.ear+'"/>';}
+  function earRoundTop(P){return '<circle cx="27" cy="29" r="11" fill="'+P.body+'"/><circle cx="73" cy="29" r="11" fill="'+P.body+'"/><circle cx="27" cy="29" r="5.4" fill="'+P.ear+'"/><circle cx="73" cy="29" r="5.4" fill="'+P.ear+'"/>';}
+  function earBigSide(P){return '<circle cx="19" cy="46" r="13" fill="'+P.body+'"/><circle cx="81" cy="46" r="13" fill="'+P.body+'"/><circle cx="19" cy="46" r="8" fill="'+P.belly+'"/><circle cx="81" cy="46" r="8" fill="'+P.belly+'"/>';}
+  function earTall(P){return '<ellipse cx="38" cy="19" rx="6.5" ry="19" fill="'+P.body+'"/><ellipse cx="62" cy="19" rx="6.5" ry="19" fill="'+P.body+'"/><ellipse cx="38" cy="19" rx="3" ry="13" fill="#ff9bb0"/><ellipse cx="62" cy="19" rx="3" ry="13" fill="#ff9bb0"/>';}
+  function earSmallRound(P){return '<circle cx="30" cy="26" r="8" fill="'+P.body+'"/><circle cx="70" cy="26" r="8" fill="'+P.body+'"/><circle cx="30" cy="26" r="4" fill="'+P.ear+'"/><circle cx="70" cy="26" r="4" fill="'+P.ear+'"/>';}
+  function _fluff(P){var s="";for(var i=0;i<16;i++){var a=i/16*6.283,x=50+Math.cos(a)*30,y=55+Math.sin(a)*29;s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="7" fill="'+P.body+'"/>';}return s;}
+  function _body(P){var ft=shade(P.body,-.12);return '<g class="body"><ellipse cx="28" cy="82" rx="6" ry="9" fill="'+P.body+'"/><ellipse cx="72" cy="82" rx="6" ry="9" fill="'+P.body+'"/><ellipse cx="50" cy="88" rx="20" ry="14" fill="'+P.body+'"/><ellipse cx="50" cy="90" rx="12" ry="9" fill="'+P.belly+'"/><ellipse cx="42" cy="99" rx="7" ry="5" fill="'+ft+'"/><ellipse cx="58" cy="99" rx="7" ry="5" fill="'+ft+'"/></g>';}
+  function heartAt(cx,cy,s,attrs){return '<path transform="translate('+cx+' '+cy+') scale('+s+')" d="M0 -2 C -3 -6 -8 -2 0 5 C 8 -2 3 -6 0 -2 Z" '+attrs+'/>';}
+  function starAt(cx,cy,r,attrs){var p="";for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=(i%2?r*0.45:r);p+=(cx+Math.cos(a)*rr).toFixed(1)+','+(cy+Math.sin(a)*rr).toFixed(1)+' ';}return '<polygon points="'+p.trim()+'" '+attrs+'/>';}
+
+  var ANIMALS={
+    cat:{name:"Cat",tint:true,hatY:18,draw:function(P){return earTri(P)+headP(P)+_eyes(P.eye)+noseP(P)+_cheeks()+_whisk(P);}},
+    whitecat:{name:"White Cat",palette:{body:"#f3efe9",belly:"#ffffff",ear:"#e6ddd0",nose:"#e08aa0",eye:"#5bbf7a"},hatY:18,draw:function(P){return earTri(P)+headP(P)+_eyes(P.eye)+noseP(P)+_cheeks()+_whisk(P);}},
+    ragdoll:{name:"Ragdoll",palette:{body:"#f3efe9",belly:"#ffffff",ear:"#c9a07a",nose:"#e08aa0",eye:"#4aa3e0"},hatY:18,draw:function(P){return earTri(P)+headP(P)+heartAt(50,45,1.5,'fill="#7a4a2b"')+_eyes(P.eye)+noseP(P)+_cheeks()+_whisk(P);}},
+    dog:{name:"Dog",tint:true,hatY:26,draw:function(P){return earFloppy(P)+headP(P)+_eyes(P.eye)+_bignose(P)+_cheeks();}},
+    chihuahua:{name:"Chihuahua",palette:{body:"#d9a566",belly:"#f0d6a8",ear:"#c98f4a",nose:"#4a3b3b"},hatY:12,draw:function(P){return earBigTri(P)+headP(P)+_eyes()+noseP(P)+_cheeks();}},
+    pom:{name:"Fluffy Pup",palette:{body:"#e69235",belly:"#f6c98a",ear:"#d97f22",nose:"#3a2b2b"},hatY:20,draw:function(P){return _fluff(P)+earSmallRound(P)+headP(P)+_eyes()+_bignose(P)+_cheeks();}},
+    bernese:{name:"Bernese",palette:{body:"#242424",belly:"#ffffff",ear:"#141414",nose:"#141414"},hatY:26,draw:function(P){return earFloppy(P)+'<ellipse cx="50" cy="55" rx="31" ry="29" fill="'+P.body+'"/><path d="M50 30 Q40 55 44 82 L56 82 Q60 55 50 30 Z" fill="#fff"/><circle cx="40" cy="45" r="3.2" fill="#b5701f"/><circle cx="60" cy="45" r="3.2" fill="#b5701f"/>'+_eyes()+'<ellipse cx="50" cy="62" rx="6" ry="4.6" fill="#141414"/>'+_mouth("#141414");}},
+    golden:{name:"Golden Retriever",palette:{body:"#e0ad5e",belly:"#f2d9a6",ear:"#cf9440",nose:"#3a2b2b"},hatY:26,draw:function(P){return earFloppy(P)+headP(P)+_eyes()+_bignose(P)+_cheeks();}},
+    greatdane:{name:"Great Dane",palette:{body:"#c7a06e",belly:"#e6cfae",ear:"#a9814e",nose:"#20232a"},hatY:22,draw:function(P){return '<path d="M22 30 L20 62 L36 40 Z" fill="'+P.ear+'"/><path d="M78 30 L80 62 L64 40 Z" fill="'+P.ear+'"/>'+headP(P)+'<ellipse cx="50" cy="66" rx="13" ry="11" fill="'+shade(P.body,-.12)+'"/>'+_eyes()+'<ellipse cx="50" cy="62" rx="6" ry="4.6" fill="'+P.nose+'"/>'+_mouth(P.nose);}},
+    fox:{name:"Fox",palette:{body:"#e8833a",belly:"#fff3e6",ear:"#c9611f",nose:"#3a2b2b"},hatY:18,draw:function(P){return earTri(P)+'<ellipse cx="50" cy="55" rx="31" ry="29" fill="'+P.body+'"/><path d="M50 42 Q31 56 41 79 L59 79 Q69 56 50 42 Z" fill="#fff" opacity=".92"/>'+_eyes()+noseP(P);}},
+    bear:{name:"Bear",tint:true,hatY:26,draw:function(P){return earRoundTop(P)+headP(P)+_eyes()+_bignose(P)+_cheeks();}},
+    koala:{name:"Koala",palette:{body:"#9aa4ad",belly:"#cdd4da",ear:"#8b95a0",nose:"#3a3f45"},hatY:20,draw:function(P){return earBigSide(P)+headP(P)+_eyes()+'<ellipse cx="50" cy="61" rx="7.5" ry="9" fill="'+P.nose+'"/>'+_mouth();}},
+    chipmunk:{name:"Chipmunk",palette:{body:"#b1743c",belly:"#f0dcc0",ear:"#99612f",nose:"#4a3b3b"},hatY:20,draw:function(P){return earSmallRound(P)+headP(P)+'<path d="M50 28 v22" stroke="'+shade(P.body,-.25)+'" stroke-width="3" opacity=".45"/>'+_eyes()+noseP(P)+'<ellipse cx="41" cy="66" rx="6" ry="5" fill="'+P.belly+'"/><ellipse cx="59" cy="66" rx="6" ry="5" fill="'+P.belly+'"/><rect x="47.5" y="63" width="5" height="6" rx="1" fill="#fff"/>';}},
+    bunny:{name:"Bunny",tint:true,hatY:30,draw:function(P){return earTall(P)+headP(P)+_eyes()+'<path d="M50 59 l-3.4 -3 h6.8 z" fill="#ff7a98"/>'+_mouth()+_cheeks();}},
+    frog:{name:"Frog",tint:true,hatY:24,draw:function(P){return '<circle cx="34" cy="31" r="12" fill="'+P.body+'"/><circle cx="66" cy="31" r="12" fill="'+P.body+'"/><g class="eyes"><circle cx="34" cy="30" r="6" fill="#fff"/><circle cx="66" cy="30" r="6" fill="#fff"/><circle cx="35" cy="31" r="3" fill="#20232a"/><circle cx="65" cy="31" r="3" fill="#20232a"/></g><ellipse cx="50" cy="58" rx="30" ry="26" fill="'+P.body+'"/>'+_moodMouth(50,60,22,"#20232a")+_cheeks();}},
+    penguin:{name:"Penguin",palette:{body:"#2b3440",belly:"#ffffff",ear:"#2b3440",nose:"#ffb14a"},hatY:22,draw:function(P){return '<ellipse cx="50" cy="56" rx="29" ry="30" fill="'+P.body+'"/><ellipse cx="20" cy="58" rx="7" ry="15" fill="'+P.body+'"/><ellipse cx="80" cy="58" rx="7" ry="15" fill="'+P.body+'"/><ellipse cx="50" cy="63" rx="19" ry="21" fill="#fff"/><g class="eyes"><circle cx="42" cy="48" r="4.3" fill="#20232a"/><circle cx="58" cy="48" r="4.3" fill="#20232a"/></g><path d="M50 52 l-6 6 h12 z" fill="'+P.nose+'"/>'+_moodMouth(50,68,7,"#20232a")+'';}},
+    lion:{name:"Lion",palette:{body:"#e0b45a",belly:"#f2d79f",ear:"#c98a2e",nose:"#4a3b3b"},hatY:28,draw:function(P){var m="";for(var i=0;i<12;i++){var a=i/12*6.283,x=50+Math.cos(a)*25,y=54+Math.sin(a)*25;m+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="8" fill="'+P.ear+'"/>';}return m+'<circle cx="50" cy="54" r="23" fill="'+P.ear+'"/><circle cx="50" cy="55" r="18" fill="'+P.belly+'"/>'+_eyes()+noseP(P);}}
+  };
+  var ANIMAL_TYPES=Object.keys(ANIMALS);
+  var ANIMAL_NAMES={};ANIMAL_TYPES.forEach(function(k){ANIMAL_NAMES[k]=ANIMALS[k].name;});
+
+  // ---- SVG accessories (drawn around local origin; placed via per-animal anchors) ----
+  function _bow(c){return '<path d="M0 0 L-14 -7 L-14 7 Z" fill="'+c+'"/><path d="M0 0 L14 -7 L14 7 Z" fill="'+c+'"/><circle cx="0" cy="0" r="4" fill="'+shade(c,-.15)+'"/>';}
+  function _glass(c,lenses){return '<g stroke="'+c+'" stroke-width="2.2" fill="'+c+'" fill-opacity=".26" stroke-linejoin="round"><line x1="-3" y1="0" x2="3" y2="0"/><line x1="-17.5" y1="-1" x2="-24" y2="-4"/><line x1="17.5" y1="-1" x2="24" y2="-4"/>'+lenses+'</g>';}
+  var HAT={
+    cap:function(c){return '<path d="M-16 1 q16 -20 32 0 z" fill="'+c+'"/><path d="M-17 1 q-6 1 -9 5 l24 -2 z" fill="'+shade(c,-.15)+'"/>';},
+    top:function(c){return '<rect x="-11" y="-26" width="22" height="27" rx="2" fill="'+c+'"/><rect x="-19" y="-2" width="38" height="5" rx="2.5" fill="'+c+'"/><rect x="-11" y="-9" width="22" height="5" fill="'+shade(c,-.28)+'"/>';},
+    beanie:function(c){return '<path d="M-15 3 a15 15 0 0 1 30 0 z" fill="'+c+'"/><rect x="-16" y="1" width="32" height="5" rx="2.5" fill="'+shade(c,-.18)+'"/><circle cx="0" cy="-14" r="4" fill="'+shade(c,.22)+'"/>';},
+    party:function(c){return '<path d="M0 -30 L-12 3 L12 3 Z" fill="'+c+'"/><circle cx="0" cy="-30" r="3.4" fill="'+shade(c,.28)+'"/><circle cx="-5" cy="-8" r="2" fill="#fff" opacity=".85"/><circle cx="5" cy="-17" r="2" fill="#fff" opacity=".85"/>';},
+    flower:function(c){var s="";for(var i=0;i<5;i++){var a=i/5*6.283,x=Math.cos(a)*7,y=-7+Math.sin(a)*7;s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5" fill="'+c+'"/>';}return s+'<circle cx="0" cy="-7" r="4" fill="#ffd23f"/>';},
+    cowboy:function(c){return '<path d="M-20 1 q20 8 40 0 q-6 -6 -20 -6 q-14 0 -20 6z" fill="'+c+'"/><path d="M-9 -1 q9 -16 18 0 z" fill="'+c+'"/><rect x="-9" y="-4" width="18" height="3" fill="'+shade(c,-.2)+'"/>';},
+    crown:function(c){return '<path d="M-14 3 L-14 -10 L-7 -2 L0 -12 L7 -2 L14 -10 L14 3 Z" fill="'+c+'"/><circle cx="0" cy="-12" r="2.4" fill="#ff2e88"/><circle cx="-14" cy="-10" r="2" fill="#38d0ff"/><circle cx="14" cy="-10" r="2" fill="#38d0ff"/>';},
+    bow:function(c){return _bow(c);}
+  };
+  var GLASS={
+    round:function(c){return _glass(c,'<circle cx="-10" cy="0" r="7.3"/><circle cx="10" cy="0" r="7.3"/>');},
+    classic:function(c){return _glass(c,'<rect x="-17" y="-6" width="14" height="12" rx="3"/><rect x="3" y="-6" width="14" height="12" rx="3"/>');},
+    aviator:function(c){return _glass(c,'<path d="M-17 -5 h14 a2 2 0 0 1 2 3 q-1 8 -9 8 q-8 0 -9 -8 a2 2 0 0 1 2 -3z"/><path d="M17 -5 h-14 a2 2 0 0 0 -2 3 q1 8 9 8 q8 0 9 -8 a2 2 0 0 0 -2 -3z"/>');},
+    heart:function(c){return _glass(c,heartAt(-10,-1,1.5,'')+heartAt(10,-1,1.5,''));},
+    star:function(c){return _glass(c,starAt(-10,0,7.5,'')+starAt(10,0,7.5,''));}
+  };
+  var NECK={
+    bow:function(c){return _bow(c);},
+    bandana:function(c){return '<path d="M-16 -4 L16 -4 L0 12 Z" fill="'+c+'"/><path d="M-16 -4 h32" stroke="'+shade(c,-.2)+'" stroke-width="2"/>';},
+    chain:function(c){return '<path d="M-16 -2 Q0 12 16 -2" stroke="'+c+'" stroke-width="3" fill="none" stroke-linecap="round"/>';},
+    pearls:function(c){var s="";for(var i=-5;i<=5;i++){var t=i/5;s+='<circle cx="'+(t*16).toFixed(1)+'" cy="'+((1-t*t)*12-2).toFixed(1)+'" r="2.3" fill="#fff" stroke="#dcdcdc" stroke-width=".5"/>';}return s;},
+    heart:function(c){return '<path d="M-16 -2 Q0 10 16 -2" stroke="'+c+'" stroke-width="2.2" fill="none"/>'+heartAt(0,6,1.3,'fill="'+c+'"');}
+  };
+  var ACC_COLORS=["#ff2e88","#ff8fb1","#ffd23f","#ffa24a","#12d6c6","#38d0ff","#b28bff","#9be15d","#ff6b6b","#ffffff","#20232a","#8a5a2b"];
+  var ACC_STYLES={
+    hat:[{id:"",label:"None",c:0},{id:"bow",label:"Bow",c:0},{id:"cap",label:"Cap",c:0},{id:"beanie",label:"Beanie",c:8},{id:"party",label:"Party",c:14},{id:"flower",label:"Flower",c:22},{id:"cowboy",label:"Cowboy",c:34},{id:"top",label:"Top hat",c:50},{id:"crown",label:"Crown",c:75}],
+    face:[{id:"",label:"None",c:0},{id:"round",label:"Round",c:0},{id:"classic",label:"Classic",c:6},{id:"aviator",label:"Aviator",c:16},{id:"heart",label:"Heart",c:30},{id:"star",label:"Star",c:48}],
+    neck:[{id:"",label:"None",c:0},{id:"bow",label:"Bow tie",c:0},{id:"bandana",label:"Bandana",c:8},{id:"chain",label:"Chain",c:20},{id:"pearls",label:"Pearls",c:36},{id:"heart",label:"Pendant",c:55}]
+  };
+  var ACC_BUILDERS={hat:HAT,face:GLASS,neck:NECK};
+  function accSvg(kind,style,color,vb){var b=ACC_BUILDERS[kind][style];if(!b)return "";return '<svg viewBox="'+(vb||"-26 -30 52 44")+'" width="30" height="30" xmlns="http://www.w3.org/2000/svg">'+b(color||"#ff2e88")+'</svg>';}
+  function svgCreature(type,color,acc,fstyle,moodk){var cfg=ANIMALS[type]||ANIMALS.cat;var P=cfg.tint?pcol(color):cfg.palette;
+    var bd=(-(Math.random()*4)).toFixed(1);CUR_FS=fstyle||"cute";CUR_MOOD=moodk||"mid";var body=(cfg.body===false?"":_body(P))+cfg.draw(P);CUR_FS="cute";CUR_MOOD="mid";var a="";
+    if(acc){
+      if(acc.neck&&acc.neck.style&&NECK[acc.neck.style])a+='<g transform="translate(50 '+(cfg.neckY||84)+')">'+NECK[acc.neck.style](acc.neck.color||"#ff2e88")+'</g>';
+      if(acc.face&&acc.face.style&&GLASS[acc.face.style])a+='<g transform="translate(50 '+(cfg.glassY||53)+')">'+GLASS[acc.face.style](acc.face.color||"#20232a")+'</g>';
+      if(acc.hat&&acc.hat.style&&HAT[acc.hat.style])a+='<g transform="translate(50 '+(cfg.hatY||24)+')">'+HAT[acc.hat.style](acc.hat.color||"#ff2e88")+'</g>';
+    }
+    return '<svg class="csvg" viewBox="0 0 100 100" width="1em" height="1em" style="--bd:'+bd+'s" xmlns="http://www.w3.org/2000/svg">'+body+a+'</svg>';}
+  function isAnimal(cr){return !!ANIMALS[cr];}
+  function accNorm(a){return (a&&typeof a==="object"&&a.style)?{style:a.style,color:a.color||"#ff2e88"}:"";}
+  function petGraphic(pet,ooo,moodk){var cr=ooo?"lion":(pet&&pet.creature),color=pet&&pet.color,fs=(pet&&pet.fstyle)||"cute";
+    if(isAnimal(cr)){var acc=ooo?{face:{style:"aviator",color:"#20232a"}}:{hat:pet.hat,face:pet.face,neck:pet.neck};return svgCreature(cr,color,acc,fs,moodk);}
+    return '<span class="emo">'+cr+'</span>';}
+
+  // ---- held items (SDR-themed SVG props + emoji) ----
+  var HELD={
+    book:function(){return '<g transform="rotate(-8 22 22)"><rect x="9" y="7" width="26" height="30" rx="2" fill="#111"/><rect x="11" y="6" width="24" height="30" rx="2" fill="#e23b57"/><rect x="11" y="6" width="5" height="30" fill="#b02a45"/><text x="26" y="15" font-size="4.6" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="bold">COLD</text><text x="26" y="21" font-size="4.4" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="bold">CALLING</text><text x="26" y="30" font-size="5.6" text-anchor="middle" fill="#ffd23f" font-family="Arial" font-weight="bold">SUCKS</text></g>';},
+    headset:function(){return '<path d="M10 24 a12 12 0 0 1 24 0" fill="none" stroke="#2b2f36" stroke-width="3.4"/><rect x="7" y="22" width="7" height="12" rx="3" fill="#38d0ff"/><rect x="30" y="22" width="7" height="12" rx="3" fill="#38d0ff"/><path d="M13 33 q-3 6 6 7" fill="none" stroke="#2b2f36" stroke-width="2.2"/><circle cx="20" cy="40" r="2.4" fill="#2b2f36"/>';},
+    laptop:function(){return '<rect x="10" y="11" width="24" height="16" rx="1.5" fill="#2b2f36"/><rect x="12" y="13" width="20" height="12" fill="#38d0ff"/><path d="M6 29 h32 l2 4 h-36 z" fill="#c7ccd4"/>';},
+    phone:function(){return '<rect x="14" y="7" width="16" height="30" rx="3" fill="#20232a"/><rect x="16" y="10" width="12" height="20" fill="#9be1ff"/><circle cx="22" cy="33.5" r="1.6" fill="#555"/><circle cx="22" cy="20" r="4.6" fill="#2ecc71"/><path d="M20 18.6 q2 3 4 0" stroke="#fff" stroke-width="1.4" fill="none"/>';},
+    coffee:function(){return '<path d="M15 15 h14 l-1.6 21 a2 2 0 0 1 -2 2 h-6.8 a2 2 0 0 1 -2 -2 z" fill="#fff" stroke="#d9d2c6"/><rect x="13" y="10" width="18" height="5" rx="2" fill="#8a5a2b"/><rect x="14.5" y="22" width="15" height="7" fill="#c98a4a"/><text x="22" y="27.4" font-size="4" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="bold">FUEL</text>';},
+    chomps:function(){return '<g transform="rotate(35 22 22)"><rect x="7" y="19" width="30" height="7" rx="3.5" fill="#7a3b2e"/><rect x="7" y="19" width="30" height="3" rx="1.5" fill="#9a4c3a"/><rect x="16" y="18" width="12" height="9" rx="1" fill="#e8833a"/><text x="22" y="24.6" font-size="3.4" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="bold">CHOMPS</text></g>';},
+    energy:function(){return '<rect x="15" y="9" width="14" height="27" rx="2.5" fill="#111"/><rect x="15" y="16" width="14" height="9" fill="#9be15d"/><path d="M23 25 l3.5 -9 l-1 6 h2.5 l-3.5 9 l1 -6 z" fill="#9be15d"/><rect x="17" y="7" width="10" height="3" rx="1" fill="#888"/>';},
+    goop:function(){return '<path d="M13 16 h18 v22 a1 1 0 0 1 -1 1 h-16 a1 1 0 0 1 -1 -1 z" fill="#e9e2d0"/><path d="M13 16 h18 v4 h-18 z" fill="#d8cfb8"/><path d="M18 16 q4 -6 8 0" fill="none" stroke="#8a7a55" stroke-width="1.6"/><rect x="16" y="24" width="12" height="9" rx="1" fill="#3a7d44"/><text x="22" y="30.4" font-size="3.8" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="bold">GOOP</text>';},
+    notes:function(){return '<rect x="11" y="12" width="22" height="22" rx="1" fill="#fff36b"/><rect x="11" y="12" width="22" height="6" fill="#ffe23f"/><path d="M15 23 h14 M15 27 h14 M15 31 h9" stroke="#b8a63a" stroke-width="1.4"/>';},
+    gong:function(){return '<rect x="9" y="34" width="26" height="3" rx="1.5" fill="#8a5a2b"/><path d="M12 34 v-6 M32 34 v-6" stroke="#8a5a2b" stroke-width="2.4"/><circle cx="22" cy="20" r="12" fill="#ffd23f" stroke="#d9a441" stroke-width="2"/><circle cx="22" cy="20" r="4" fill="#d9a441"/>';}
+  };
+  function heldSvg(k,em){em=em||1.8;return '<svg viewBox="0 0 44 44" width="'+em+'em" height="'+em+'em" xmlns="http://www.w3.org/2000/svg">'+HELD[k]()+'</svg>';}
+  function renderHeld(item){if(!item)return "";if(item.indexOf("sv:")===0){var k=item.slice(3);return HELD[k]?'<div class="held heldsvg">'+heldSvg(k)+'</div>':"";}return '<div class="held">'+item+'</div>';}
+
+  // unlockable catalog: c = stars needed (permanent, not spent)
+  var CATALOG={
+    item:[{e:"",c:0},{k:"book",label:"“Cold Calling Sucks”",c:0},{k:"headset",label:"Call headset",c:0},{k:"laptop",label:"Laptop",c:6},{k:"phone",label:"Dialer phone",c:10},{k:"coffee",label:"Fuel coffee",c:12},{k:"chomps",label:"Chomps stick",c:16},{k:"energy",label:"Energy drink",c:20},{k:"goop",label:"Goop Kitchen bag",c:24},{k:"notes",label:"Sticky notes",c:28},{k:"gong",label:"Deal gong",c:44},{e:"🍹",c:36},{e:"🏆",c:60}],
+    decor:[{e:"🌴",c:0},{e:"🌺",c:0},{e:"🩴",c:0},{e:"🍹",c:8},{e:"🪑",c:12},{e:"🎈",c:16},{e:"🏖️",c:20},{e:"🌊",c:24},{e:"🔥",c:28},{e:"🛋️",c:32},{e:"💡",c:36},{e:"🪩",c:42},{e:"🦩",c:48},{e:"🖼️",c:56},{e:"🪴",c:62},{e:"🎉",c:70},{e:"⛱️",c:78},{e:"🏆",c:88},{e:"🌈",c:96},{e:"🌟",c:110}]
+  };
+  var SCENES=[
+    {id:"villa",n:"Villa 💕",c:0,css:"linear-gradient(180deg,#ff9ecb 0 55%,#ffd6a5 55% 100%)"},
+    {id:"studio",n:"Studio",c:0,css:"radial-gradient(120px 90px at 50% 60%, rgba(56,208,255,.14), rgba(0,0,0,.05))"},
+    {id:"pool",n:"Pool 🏊",c:0,css:"linear-gradient(180deg,#5fc9f3,#2f8fd6)"},
+    {id:"beach",n:"Beach 🏖️",c:10,css:"linear-gradient(180deg,#7fd7ff 0 52%,#ffe6a7 52% 100%)"},
+    {id:"garden",n:"Garden 🌷",c:16,css:"linear-gradient(180deg,#bfe9c9 0 55%,#f6c6e0 55% 100%)"},
+    {id:"firepit",n:"Firepit 🔥",c:22,css:"linear-gradient(180deg,#3a1550,#ff6f61)"},
+    {id:"sunset",n:"Sunset 🌅",c:30,css:"linear-gradient(180deg,#ff9e57,#ff6b6b,#7a3b8f)"},
+    {id:"forest",n:"Forest 🌲",c:38,css:"linear-gradient(180deg,#bfe9c9,#5db487)"},
+    {id:"cafe",n:"Café ☕",c:46,css:"linear-gradient(180deg,#e6c9a8,#b98a5e)"},
+    {id:"city",n:"City 🌆",c:56,css:"linear-gradient(180deg,#3a4a63,#8892a6)"},
+    {id:"disco",n:"Disco 🪩",c:66,css:"linear-gradient(135deg,#ff2e88,#b28bff,#38d0ff)"},
+    {id:"snow",n:"Snow ❄️",c:76,css:"linear-gradient(180deg,#dff1ff,#a9cbe6)"},
+    {id:"space",n:"Space 🚀",c:88,css:"radial-gradient(circle at 30% 30%, #35357a, #0a0a24)"},
+    {id:"aquarium",n:"Aquarium 🐠",c:100,css:"linear-gradient(180deg,#0a6b8a,#0aa2c0)"},
+    {id:"rainbow",n:"Rainbow 🌈",c:120,css:"linear-gradient(135deg,#ff9aa2,#ffdac1,#e2f0cb,#b5ead7,#c7ceea)"}
+  ];
+
+  var THEMES={
+    villa:{n:"Villa 💕",vars:{bg:"#2a0a3a",bg2:"#7b2b8f",panel:"#3a1550",panel2:"#511a6b",ink:"#fff3e9",muted:"#f2c6e0",line:"rgba(255,255,255,.14)",aqua:"#12d6c6",aqua2:"#00b3c6",gold:"#ffd23f",green:"#7cf0d6",pink:"#ff2e88"}},
+    ocean:{n:"Ocean",vars:{bg:"#071a2c",bg2:"#0c2c47",panel:"#0f3050",panel2:"#123a5f",ink:"#eaf6ff",muted:"#9fc3e0",line:"rgba(255,255,255,.10)",aqua:"#38d0ff",aqua2:"#0aa2e6",gold:"#ffd45e",green:"#38e0a6",pink:"#ff8fb1"}},
+    sunset:{n:"Sunset",vars:{bg:"#2a0f1e",bg2:"#4a1b2e",panel:"#3a1526",panel2:"#4d1d31",ink:"#ffefe6",muted:"#e6b4a6",line:"rgba(255,255,255,.10)",aqua:"#ff9e57",aqua2:"#ff6b6b",gold:"#ffd45e",green:"#ffb37a",pink:"#ff8fb1"}},
+    forest:{n:"Forest",vars:{bg:"#08231a",bg2:"#0d3527",panel:"#0f3b2b",panel2:"#124a36",ink:"#eafff4",muted:"#9fd8bd",line:"rgba(255,255,255,.10)",aqua:"#38e0a6",aqua2:"#1fae7e",gold:"#ffd45e",green:"#9be15d",pink:"#7fd7a0"}},
+    grape:{n:"Grape",vars:{bg:"#1e1030",bg2:"#2c1747",panel:"#2a1543",panel2:"#371c57",ink:"#f2eaff",muted:"#c3aee0",line:"rgba(255,255,255,.10)",aqua:"#b28bff",aqua2:"#8a5cf0",gold:"#ffd45e",green:"#38e0a6",pink:"#ff8fb1"}},
+    midnight:{n:"Midnight",vars:{bg:"#0b0f14",bg2:"#141b24",panel:"#161d27",panel2:"#1d2732",ink:"#eef3f8",muted:"#9fb0c0",line:"rgba(255,255,255,.09)",aqua:"#6ee7ff",aqua2:"#38a9c9",gold:"#ffd45e",green:"#38e0a6",pink:"#ff8fb1"}},
+    daylight:{n:"Daylight",vars:{bg:"#eaf6ff",bg2:"#d7eefc",panel:"#ffffff",panel2:"#f2f9ff",ink:"#0b2740",muted:"#4d7699",line:"rgba(11,39,64,.12)",aqua:"#38d0ff",aqua2:"#0aa2e6",gold:"#e0a900",green:"#12b886",pink:"#e864a0"}},
+    bubblegum:{n:"Bubblegum",vars:{bg:"#3a1030",bg2:"#5a1a4a",panel:"#4d1540",panel2:"#631a52",ink:"#fff0fa",muted:"#f0aede",line:"rgba(255,255,255,.12)",aqua:"#ff8fd0",aqua2:"#ff5fb0",gold:"#ffe066",green:"#7df0c4",pink:"#ffb3e6"}}
+  };
+
+  var CHEERS=["Glug glug, legend. 🥤","You're basically a houseplant now. 🌿","Hydration nation! 🌊","Your kidneys thank you. 🫘","Sip happens. 💧","Stay moist, stay mighty. 💪","Water you waiting for? More! 💦","Certified wet. In a good way. 😎"];
+  var MASCOT_QUIPS=["I'm 100% arms and 100% proud of you.","Feed the crew... with your hydration.","A dry office is a sad office. Sip up!","Eight arms, one mission: hydrate the villa.","Team's looking juicy today. 🧃","Every bottle counts — even the tiny sad ones.","We rise together, one sip at a time. 🐙"];
+  var MOOD_QUIPS={dry:["I'm drier than a stand-up open mic.","Send water. And maybe a lawyer.","*tumbleweed noises*","I've seen deserts with better vibes."],low:["A sip! A single glorious sip!","We're getting there... slowly.","My crust is forming. Halp.","Baby steps. Baby sips."],mid:["Okay okay, now we're talking.","Halfway hydrated, fully iconic.","My will to live is returning.","Keep 'em coming, chief."],high:["Almost thriving! Don't stop!","So close I can taste it (it's water).","One more for maximum glow.","I'm practically glistening."],thrive:["THRIVING. Moisturized. 💅","Peak hydration. I am a god.","Goal smashed! I'm a waterfall now.","LOOK how hydrated I am."]};
+  var JOKES=["Why did the water break up with the ice? Too cold. 🧊","Tap water: the OG streaming service. 🚰","I only drink water on days that end in 'y'. 💧","Be like water — mostly, be inside a bottle.","Hydrohomies assemble. 🤝💦","Drink water, they said. It'll be fun, they said.","8 bottles a day keeps the 'why am I tired' away.","Water you doing? Hopefully drinking water."];
+  var CHALLENGES=[{i:"🌅",t:"Early Bird: log your first bottle before 10am."},{i:"🏁",t:"Race to the crown — first to hit goal wins the day."},{i:"🤝",t:"Cheer at least 2 teammates' pets today."},{i:"🎨",t:"Give your pet a fresh look today."},{i:"💥",t:"Double-sip hour: log 2 bottles before lunch."},{i:"🐙",t:"Team goal: get Squido the octopus to 100%."},{i:"🔥",t:"Extend your streak — don't break the chain!"},{i:"🏆",t:"Beat yesterday's bottle count."}];
+
+  var TOUR=[
+    {e:"💧",t:"Welcome to Hydro Pets!",b:"Every teammate has a little water pet. Drink water → keep your pet happy → climb the leaderboard. Let's take 20 seconds to learn how."},
+    {e:"🥤",t:"Feed your pet",b:"Finish a bottle in real life, then tap <b>💧 Feed</b> on your card. Your pet perks up, does a happy hop, and you earn a <b>⭐</b>."},
+    {e:"🤩",t:"Make it THRIVE",b:"Hit your daily goal (default <b>3 bottles × 30 oz = 90 oz</b>) to make your pet THRIVE and keep a 🔥 streak. Change the goal or bottle size at the top."},
+    {e:"🎨",t:"Dress & unlock",b:"Tap <b>🎨</b> to customize: creature, colors, hats, glasses, neckwear, held items, background scenes, and room decor. Earn ⭐ to <b>unlock</b> fancier gear — it's permanent, not spent!"},
+    {e:"🏆",t:"Compete",b:"The <b>🏆 Leaderboards</b> tab shows Daily, Weekly, Monthly & Quarterly standings for the whole crew."},
+    {e:"🌐",t:"Play together",b:"Click <b>🌐 Go live</b> to create a shared room, then send the code to teammates so everyone updates one board. Pick your own <b>🎨 Theme</b> anytime. That's it — sip up! 💦"}
+  ];
+
+  function pad(n){return n<10?("0"+n):(""+n);}
+  var TEAM_TZ="America/Los_Angeles"; // pin "today" to one timezone so the shared day rolls over the same for everyone
+  function isoDay(d){d=d||new Date();try{var s=d.toLocaleDateString("en-CA",{timeZone:TEAM_TZ});if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;}catch(e){}return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+
+  // ===== Days off: weekdays only + company holidays (Glean 2026 US calendar) + manual toggles =====
+  var COMPANY_HOLIDAYS={
+    "2026-01-01":"New Year's Day","2026-01-02":"Day after New Year","2026-01-19":"Martin Luther King Day",
+    "2026-02-16":"Presidents Day","2026-05-25":"Memorial Day","2026-07-03":"Day before Independence Day",
+    "2026-09-07":"Labor Day","2026-11-26":"Thanksgiving Day","2026-11-27":"Day after Thanksgiving",
+    "2026-12-24":"Winter break","2026-12-25":"Christmas Day","2026-12-28":"Winter break",
+    "2026-12-29":"Winter break","2026-12-30":"Winter break","2026-12-31":"New Year's Eve",
+    "2027-01-01":"New Year's Day","2027-01-18":"Martin Luther King Day","2027-02-15":"Presidents Day",
+    "2027-05-31":"Memorial Day","2027-07-05":"Independence Day","2027-09-06":"Labor Day",
+    "2027-11-25":"Thanksgiving Day","2027-11-26":"Day after Thanksgiving","2027-12-24":"Christmas Eve",
+    "2027-12-27":"Winter break","2027-12-28":"Winter break","2027-12-29":"Winter break","2027-12-30":"Winter break","2027-12-31":"New Year's Eve"
+  };
+  function isWeekend(key){var p=key.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]),g=d.getDay();return g===0||g===6;}
+  function isCompanyHoliday(key){return !!COMPANY_HOLIDAYS[key];}
+  function isManualOff(key){return !!(state&&state.holidays&&state.holidays[key]);}
+  function isOffDay(key){key=key||state.day;return isWeekend(key)||isCompanyHoliday(key)||isManualOff(key);}
+  function offReason(key){key=key||state.day;if(isCompanyHoliday(key))return COMPANY_HOLIDAYS[key];if(isManualOff(key))return "Team day off";if(isWeekend(key)){var p=key.split("-"),g=new Date(+p[0],+p[1]-1,+p[2]).getDay();return g===6?"Saturday":"Sunday";}return null;}
+  var _id=0;
+  function mkPet(i){return {creature:ANIMAL_TYPES[i%ANIMAL_TYPES.length],color:COLORS[i%COLORS.length],name:PETNAMES[i%PETNAMES.length],fstyle:"cute",hat:"",face:"",neck:"",item:"",bg:"villa",decor:[]};}
+  function normPet(p){p=p||{};return {creature:p.creature||ANIMAL_TYPES[0],color:p.color||COLORS[0],name:p.name||"My Pet",fstyle:(typeof p.fstyle==="string"?p.fstyle:"cute"),hat:accNorm(p.hat),face:accNorm(p.face),neck:accNorm(p.neck),item:(typeof p.item==="string"?p.item:""),bg:p.bg||"villa",decor:Array.isArray(p.decor)?p.decor:[]};}
+  function mk(name,i){return {id:"p"+(Date.now()+(_id++))+"_"+Math.floor(Math.random()*1e4),name:name,today:0,stars:0,streak:0,lastGoalDay:null,ooo:false,goal:null,ozPer:null,pet:mkPet(i),history:{}};}
+  function pGoal(p){return (p&&p.goal>0)?p.goal:state.goal;}
+  function pOz(p){return (p&&p.ozPer>0)?p.ozPer:state.ozPer;}
+
+  function freshState(){var roster=["Alex","Melanie","Charlie","Duke","Colette","Pearl","Emma","Joey","Logan"];
+    return {v:2,version:1,goal:3,ozPer:30,day:isoDay(),room:null,weekMilestone:0,mileWeek:null,holidays:{},animalsV:1,people:roster.map(function(n,i){return mk(n,i);})};}
+  function loadLocal(){try{var s=JSON.parse(lsGet(KEY));if(s&&s.people&&s.people.length)return migrate(s);}catch(e){}return freshState();}
+  function migrate(s){if(!s.ozPer)s.ozPer=30;if(!s.goal)s.goal=3;if(!s.holidays||typeof s.holidays!=="object")s.holidays={};if(!s.people||!s.people.length)return freshState();
+    s.people.forEach(function(p,i){if(!p.history)p.history={};if(p.name==="Mel")p.name="Melanie";if(typeof p.ooo!=="boolean")p.ooo=false;if(p.today&&!p.history[s.day])p.history[s.day]=p.today;p.pet=normPet(p.pet);
+      if(!s.animalsV&&p.pet&&!ANIMALS[p.pet.creature])p.pet.creature=ANIMAL_TYPES[i%ANIMAL_TYPES.length];});
+    if(!s.animalsV){s.animalsV=1;}return s;}
+  function saveLocal(){lsSet(KEY,JSON.stringify(state));}
+
+  var state=loadLocal(), lastAppliedVersion=state.version||1;
+  // Live board is backed by the team Google Sheet (GAS_URL).
+
+  function rollover(){var t=isoDay(),changed=false;
+    if(state.day!==t){state.people.forEach(function(p){if(!isOffDay(state.day)&&p.today<pGoal(p)&&!p.ooo)p.streak=0;p.today=(p.history&&p.history[t])||0;});state.day=t;bump();changed=true;}
+    else{state.people.forEach(function(p){p.today=(p.history&&p.history[t])||p.today||0;});}
+    return changed;}
+  rollover();
+
+  // theme
+  function applyTheme(id){var t=THEMES[id]||THEMES.ocean;for(var k in t.vars){if(t.vars.hasOwnProperty(k))document.documentElement.style.setProperty("--"+k,t.vars[k]);}}
+  var themeId=lsGet(TKEY)||"villa"; applyTheme(themeId);
+
+  var grid=document.getElementById("grid"), goalNum=document.getElementById("goalNum"), ozSel=document.getElementById("ozSel");
+  document.getElementById("datesub").textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  var dot=document.getElementById("dot"), syncText=document.getElementById("syncText"), copyInviteBtn=document.getElementById("copyInvite");
+
+  function levelInfo(stars){var titles=["Droplet","Puddle","Trickle","Stream","Creek","River","Rapids","Lake","Bay","Ocean","Tsunami","Kraken"];var lvl=Math.floor(stars/8)+1;return {lvl:lvl,title:titles[Math.min(lvl-1,titles.length-1)]};}
+  function evoFor(stars){var lvl=levelInfo(stars).lvl;
+    if(lvl<=2)return{lvl:lvl,scale:.82,name:"Hatchling 🥚"};
+    if(lvl<=4)return{lvl:lvl,scale:1.0,name:"Junior"};
+    if(lvl<=7)return{lvl:lvl,scale:1.2,name:"Grown",glow:true};
+    if(lvl<=10)return{lvl:lvl,scale:1.42,name:"Elder ✨",glow:true,sparkle:true};
+    return{lvl:lvl,scale:1.65,name:"Legendary 🌟",glow:true,sparkle:true,rainbow:true};}
+  function mood(pct){if(pct<=0)return{k:"dry",face:"😵",word:"bone dry"};if(pct<25)return{k:"low",face:"🥵",word:"parched"};if(pct<50)return{k:"mid",face:"😐",word:"sipping"};if(pct<80)return{k:"high",face:"🙂",word:"refreshed"};if(pct<100)return{k:"high",face:"😄",word:"splashy"};return{k:"thrive",face:"🤩",word:"THRIVING"};}
+  function badgesFor(p){var b=[];if(p.today>=pGoal(p))b.push("🏆");if(p.streak>=3)b.push("🔥");if(p.stars>=50)b.push("💯");if(levelInfo(p.stars).lvl>=5)b.push("🌊");return b.join(" ");}
+  function sceneCss(id){for(var i=0;i<SCENES.length;i++)if(SCENES[i].id===id)return SCENES[i].css;return SCENES[0].css;}
+  var DPOS=["left:8px;bottom:6px","right:8px;bottom:6px","left:8px;top:8px","right:44px;bottom:6px"];
+
+  function bottleHTML(p,fill){var pet=normPet(p.pet),full=fill>=100;
+    return '<div class="libottle'+(full?' full':'')+'" title="'+fill+'% to goal">'+
+      '<div class="cap" style="background:linear-gradient(180deg,#ffffff,#d3d7dc)"></div>'+
+      '<div class="collar"></div>'+
+      '<div class="glass">'+
+        '<div class="water" style="height:'+Math.max(0,Math.min(100,fill))+'%">'+
+          '<div class="wave"></div><div class="wave w2"></div>'+
+          '<span class="bub b1"></span><span class="bub b2"></span><span class="bub b3"></span>'+
+        '</div>'+
+        '<div class="lilabel" style="color:'+nameColor(p)+'">'+esc(p.name)+'</div>'+
+      '</div></div>';}
+
+  // 7-day sparkline (last 7 days incl today)
+  function spark(p){var out=[],today=new Date(),max=Math.max(pGoal(p),1);
+    for(var i=6;i>=0;i--){var d=new Date(today);d.setDate(today.getDate()-i);var k=isoDay(d);
+      if(isOffDay(k)){out.push('<i class="sb off" style="height:12%" title="'+k+': day off"></i>');continue;}
+      var v=(k===state.day)?p.today:((p.history&&p.history[k])||0);
+      var h=Math.max(8,Math.round(Math.min(1,v/max)*100));var hit=v>=pGoal(p);
+      out.push('<i class="sb'+(hit?' hit':'')+'" style="height:'+h+'%" title="'+k+': '+v+' bottle'+(v===1?'':'s')+'"></i>');}
+    return '<div class="sparkwrap"><div class="spark">'+out.join("")+'</div><span class="sparklab">last 7 days</span></div>';}
+
+  // weekly champion (previous Mon–Sun)
+  function prevWeekRange(){var d=new Date(),wd=(d.getDay()+6)%7,mon=new Date(d);mon.setDate(d.getDate()-wd);
+    var end=new Date(mon);end.setDate(mon.getDate()-1);var start=new Date(mon);start.setDate(mon.getDate()-7);
+    return {start:isoDay(start),end:isoDay(end)};}
+  function rangeTotal(p,r){var s=0,h=p.history||{};for(var k in h){if(h.hasOwnProperty(k)&&k>=r.start&&k<=r.end)s+=h[k];}return s;}
+  function renderWinner(){var el=document.getElementById("winnerBanner");if(!el)return;
+    var r=prevWeekRange(),rows=state.people.map(function(p){return{p:p,n:rangeTotal(p,r)};}).sort(function(a,b){return b.n-a.n;});
+    if(!rows.length||rows[0].n<=0){el.style.display="none";return;}
+    var w=rows[0],runner=rows[1]&&rows[1].n>0?rows[1]:null;
+    el.style.display="";
+    el.innerHTML='<span class="wc">👑</span><div><div class="wtitle">Last week’s Villa Champion</div>'+
+      '<div class="wname">'+esc(w.p.name)+' — '+w.n+' bottles <small>('+(w.n*pOz(w.p))+' oz)</small></div>'+
+      (runner?'<div class="wsub">🥈 runner-up: '+esc(runner.p.name)+' ('+runner.n+')</div>':'')+'</div>';}
+
+  function teamWeekTotal(){var ws=weekStartKey(),s=0;state.people.forEach(function(p){var h=p.history||{};for(var k in h){if(h.hasOwnProperty(k)&&k>=ws)s+=h[k];}});return s;}
+  function checkMilestones(p){
+    var wk=weekStartKey();if(state.mileWeek!==wk){state.mileWeek=wk;state.weekMilestone=0;}
+    if(state.weekMilestone==null)state.weekMilestone=0;
+    var wt=teamWeekTotal(),step=25,fired=false;
+    while(wt>=state.weekMilestone+step){state.weekMilestone+=step;fired=true;}
+    if(fired){burst("🎉",true);toast("🌊 Team milestone: "+state.weekMilestone+" bottles this week! Villa's THRIVING.");}
+    if(p&&p.lastGoalDay===state.day&&[3,7,14,30,50,100].indexOf(p.streak)>=0){burst("🔥",true);toast(p.name+" hit a "+p.streak+"-day streak! 🔥");}
+  }
+
+  function petStageHTML(p,thriving){
+    var pet=normPet(p.pet), goal=pGoal(p), pct=Math.round(p.today/goal*100);
+    var isRest=OFFTODAY, isOOO=!OFFTODAY&&!!p.ooo, sleeping=isRest||isOOO;
+    var m=mood(pct), auraOp=Math.max(.12,Math.min(.85,pct/110)), auraScale=1+Math.min(.6,pct/160);
+    var evo=evoFor(p.stars||0), size=Math.round(82*evo.scale), glow=(thriving&&!sleeping?14:0)+(evo.glow?12:0);
+    var creature=isOOO?"lion":pet.creature, animal=isAnimal(creature);
+    var item=isOOO?"🍹":pet.item;
+    var oHat=(!animal&&typeof pet.hat==="string")?pet.hat:"", oFace=(!animal&&typeof pet.face==="string")?pet.face:"", oNeck=(!animal&&typeof pet.neck==="string")?pet.neck:"";
+    var dec=pet.decor.slice(0,4).map(function(e,idx){return '<div class="decor" style="'+DPOS[idx]+'">'+e+'</div>';}).join("");
+    return '<div class="stage'+(sleeping?' sleepstage':'')+'" style="background:'+sceneCss(pet.bg)+'">'+
+      dec+
+      '<div class="aura'+(evo.rainbow&&!sleeping?' rainbow':'')+'" style="background:'+pet.color+';opacity:'+(sleeping?.12:auraOp)+';transform:scale('+auraScale+')"></div>'+
+      (thriving&&!sleeping?'<div class="aura" style="background:'+pet.color+';opacity:.3;transform:scale(1.5);animation:bob 2s infinite"></div>':'')+
+      (evo.sparkle&&!sleeping?'<div class="sparkle">✨</div>':'')+
+      (isRest?'<div class="zzz">💤</div>':'')+
+      (isOOO?'<div class="zzz vac">🌴</div>':'')+
+      '<div class="speech" id="sp-'+p.id+'"></div>'+
+      '<div class="petrig'+(sleeping?' sleeping':'')+'" style="font-size:'+size+'px">'+
+        (oHat?'<div class="hat">'+oHat+'</div>':'')+
+        (oFace?'<div class="face">'+oFace+'</div>':'')+
+        (oNeck?'<div class="neck">'+oNeck+'</div>':'')+
+        renderHeld(item)+
+        '<div class="pet'+(evo.rainbow&&!sleeping?' rainbow':'')+'" id="pet-'+p.id+'" style="filter:drop-shadow(0 0 '+glow+'px '+pet.color+')'+(sleeping?';opacity:.9':'')+'">'+petGraphic(pet,isOOO,sleeping?"mid":m.k)+'</div>'+
+      '</div>'+
+      '</div>';
+  }
+
+  function renderGoalPicker(){var chips=document.getElementById("goalChips");if(!chips)return;chips.innerHTML="";
+    [2,3,4].forEach(function(v){var c=document.createElement("div");c.className="chip"+(state.goal===v?" sel":"");c.innerHTML=v+" <small>("+(v*state.ozPer)+"oz)</small>";c.onclick=function(){setGoal(v);};chips.appendChild(c);});
+    if(goalNum)goalNum.value=state.goal;if(ozSel)ozSel.value=String(state.ozPer);var goz=document.getElementById("goalOz");if(goz)goz.textContent="= "+(state.goal*state.ozPer)+" oz / day";}
+  function setGoal(v){v=Math.max(1,Math.min(30,v||3));syncedAction(function(){state.goal=v;bump();});}
+  if(goalNum)goalNum.addEventListener("change",function(){setGoal(parseInt(goalNum.value||"3",10));});
+  if(ozSel)ozSel.addEventListener("change",function(){var o=parseInt(ozSel.value,10);syncedAction(function(){state.ozPer=o;bump();});});
+
+  function dayNumber(){var d=new Date(),start=new Date(d.getFullYear(),0,0);return Math.floor((d-start)/86400000);}
+  function renderChallenge(){var c=CHALLENGES[dayNumber()%CHALLENGES.length];document.getElementById("chIcon").textContent=c.i;document.getElementById("chText").textContent=c.t;document.getElementById("chSub").textContent="Everyone sees the same challenge — go team! 🐾";}
+
+  var OFFTODAY=false;
+  function renderOffBanner(){var el=document.getElementById("offBanner");if(!el)return;
+    if(!isOffDay()){el.style.display="none";return;}
+    var r=offReason(),wk=isWeekend(state.day),hol=isCompanyHoliday(state.day);
+    el.style.display="";
+    el.innerHTML='<span class="oc">'+(wk?'🌴':(hol?'🎉':'🏖️'))+'</span><div><div class="otitle">'+esc(r)+' — the Villa\'s off the clock</div>'+
+      '<div class="osub">Pets are napping, feeding\'s paused, and everyone\'s streak is safe. '+(hol?'Company holiday from the Glean calendar.':(wk?'Weekends don\'t count — only weekdays.':'Marked as a team day off.'))+'</div></div>';}
+  function refreshDayOffBtn(){var b=document.getElementById("dayOffBtn");if(!b)return;
+    if(isWeekend(state.day)||isCompanyHoliday(state.day)){b.style.display="none";return;}
+    b.style.display="";b.textContent=isManualOff(state.day)?"☀️ Count today":"🏖️ Day off";}
+  function render(){
+    OFFTODAY=isOffDay();
+    var myId=lsGet("hydro-me")||"";
+    var order=state.people.map(function(p,i){return{p:p,i:i};}).sort(function(a,b){if(myId){if(a.p.id===myId&&b.p.id!==myId)return -1;if(b.p.id===myId&&a.p.id!==myId)return 1;}return (b.p.today-a.p.today)||(b.p.stars-a.p.stars);});
+    var crownId=null,best=-1;state.people.forEach(function(p){var pc=p.today/pGoal(p);if(pc>best){best=pc;crownId=p.id;}});if(best<=0)crownId=null;
+    grid.innerHTML="";
+    order.forEach(function(o){
+      var p=o.p, pet=normPet(p.pet), goal=pGoal(p), oz=pOz(p), pct=Math.round(p.today/goal*100), fill=Math.min(100,pct);
+      var lv=levelInfo(p.stars), evo=evoFor(p.stars), thriving=pct>=100, m=mood(pct);
+      var starStr="";for(var s=0;s<Math.min(p.today,goal);s++)starStr+="⭐";
+      var card=document.createElement("div");card.className="card"+(p.id===myId?" mine":"")+(thriving&&!p.ooo&&!OFFTODAY?" thriving":"")+((p.ooo||OFFTODAY)?" ooo":"");
+      card.innerHTML=(crownId===p.id?'<div class="crown" title="Happiest pet!">👑</div>':'')+
+        '<div class="who"><div>'+
+          '<div class="name" style="color:'+nameColor(p)+'">'+esc(p.name)+(p.id===myId?' <span class="youtag">YOU</span>':'')+'</div><div class="lvl">Lv.'+lv.lvl+' '+esc(evo.name)+' · '+p.stars+'⭐'+(p.streak>0?' · 🔥'+p.streak:'')+'</div>'+
+          '<div class="badges">'+badgesFor(p)+'</div></div></div>'+
+        petStageHTML(p,thriving)+
+        '<div class="status">'+(OFFTODAY?'🌴 '+offReason()+' — resting (streak safe)':(p.ooo?'😴 out of office — pet resting (streak safe)':'<b>'+esc(pet.name)+'</b> is '+m.word))+'</div>'+
+        '<div class="hydrow">'+bottleHTML(p,fill)+
+          '<div class="hydinfo">'+
+            '<div class="num"><b>'+p.today+'</b>/'+goal+' <small>bottles</small></div>'+
+            '<div class="oz">'+(p.today*oz)+' oz of '+(goal*oz)+' oz'+((p.goal>0||p.ozPer>0)?' <span class="ownset">⚙️ own goal</span>':'')+'</div>'+
+            spark(p)+
+            '<div class="stars">'+starStr+'</div>'+
+          '</div>'+
+        '</div>'+
+        '<div class="cardbtns">'+
+          '<button class="btn small" data-add="'+p.id+'">💧 Feed</button>'+
+          '<button class="btn ghost small" data-cheer="'+p.id+'">👏 Cheer</button>'+
+          '<button class="btn ghost small icobtn" data-cust="'+p.id+'" title="Customize">🎨</button>'+
+          '<button class="btn ghost small icobtn" data-undo="'+p.id+'" title="Undo">–</button>'+
+          '<button class="btn ghost small icobtn" data-ooo="'+p.id+'" title="'+(p.ooo?'Wake pet up':'Out of office / sleep')+'">'+(p.ooo?'☀️':'🌙')+'</button>'+
+          '<button class="btn ghost small icobtn" data-me="'+p.id+'" title="'+(p.id===myId?'This is my pet (tap to unpin)':'Mark as mine (saved on this device)')+'">'+(p.id===myId?'⭐':'☆')+'</button>'+
+          '<button class="btn ghost small icobtn" data-del="'+p.id+'" title="Remove">✕</button></div>';
+      grid.appendChild(card);
+    });
+    renderGoalPicker();renderMascot();renderBoard();renderWinner();renderOffBanner();refreshDayOffBtn();saveLocal();
+  }
+
+  function mascotSvg(pct){var happy=pct>=100?"thrive":pct>=60?"high":pct>=30?"mid":pct>0?"low":"dry";
+    var col=pct>=60?"#b06bff":pct>=30?"#8f7bd8":"#9aa0b0",col2=shade(col,-.18),cap=shade(col,.14);
+    var arms="";for(var i=0;i<8;i++){var t=i/7,x=14+t*72,dir=(i%2?1:-1);arms+='<path d="M'+x.toFixed(1)+' 60 q'+(dir*7)+' 15 '+(dir*3)+' 27" stroke="'+col2+'" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="'+(x+dir*3).toFixed(1)+'" cy="87" r="3.2" fill="'+col2+'"/>';}
+    var head='<ellipse cx="50" cy="44" rx="34" ry="32" fill="'+col+'"/><ellipse cx="50" cy="40" rx="28" ry="24" fill="'+cap+'"/>';
+    var eyes='<ellipse cx="38" cy="42" rx="8" ry="10" fill="#fff"/><ellipse cx="62" cy="42" rx="8" ry="10" fill="#fff"/><circle cx="39" cy="45" r="4" fill="#20232a"/><circle cx="61" cy="45" r="4" fill="#20232a"/><circle cx="41" cy="43" r="1.4" fill="#fff"/><circle cx="63" cy="43" r="1.4" fill="#fff"/>';
+    var cheeks='<circle cx="29" cy="52" r="4" fill="#ff9bb0" opacity=".55"/><circle cx="71" cy="52" r="4" fill="#ff9bb0" opacity=".55"/>';
+    CUR_MOOD=happy;var mouth=_moodMouth(50,57,10,"#5a2b3b");CUR_MOOD="mid";
+    var bottle='<g transform="translate(50 80)"><rect x="-4" y="-9" width="8" height="17" rx="2.5" fill="#8fd6ff" stroke="#fff" stroke-width="1"/><rect x="-4" y="1" width="8" height="7" rx="2" fill="#38a8e0"/><rect x="-2.5" y="-12" width="5" height="4" rx="1" fill="#fff"/></g>';
+    return '<svg viewBox="0 0 100 100" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg">'+arms+head+eyes+cheeks+mouth+bottle+'</svg>';}
+  function renderMascot(){var tot=0,t=0,st=0,g=0,ozTot=0;
+    state.people.forEach(function(p){var gg=pGoal(p);tot+=gg;t+=p.today;st+=p.stars;ozTot+=p.today*pOz(p);if(p.today>=gg)g++;});
+    tot=tot||1;
+    var pct=Math.min(100,Math.round(t/tot*100));document.getElementById("thermoFill").style.width=pct+"%";
+    document.getElementById("mascotStats").textContent=t+" bottles today ("+ozTot+" oz) · "+st+" ⭐ all-time · "+g+"/"+state.people.length+" pets thriving";
+    document.getElementById("mascotEmoji").innerHTML=mascotSvg(pct);
+    document.getElementById("mascotQuip").textContent=pct>=100?"WE DID IT — all eight arms up! Most hydrated crew in the sea. 🐙🏆":MASCOT_QUIPS[Math.floor(Math.random()*MASCOT_QUIPS.length)];}
+
+  // leaderboard
+  var period="daily";
+  function weekStartKey(){var d=new Date(),wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd);return isoDay(d);}
+  function monthPrefix(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1);}
+  function quarterStartKey(){var d=new Date(),q=Math.floor(d.getMonth()/3);return isoDay(new Date(d.getFullYear(),q*3,1));}
+  function inRange(key){if(period==="daily")return key===state.day;if(period==="weekly")return key>=weekStartKey();if(period==="monthly")return key.indexOf(monthPrefix())===0;return false;}
+  function periodTotal(p){var sum=0,h=p.history||{};for(var k in h){if(h.hasOwnProperty(k)&&inRange(k))sum+=h[k];}if(period==="daily")sum=p.today;return sum;}
+  function renderBoard(){
+    var rows=state.people.map(function(p){return{p:p,n:periodTotal(p)};}).sort(function(a,b){return b.n-a.n;});
+    var max=Math.max(1,rows.length?rows[0].n:1);
+    var titles={daily:"📅 Today",weekly:"🗓️ This week (Mon–today)",monthly:"📆 This month"};
+    var now=new Date();
+    var subs={daily:now.toLocaleDateString(undefined,{month:'long',day:'numeric'}),weekly:"since "+weekStartKey(),monthly:now.toLocaleDateString(undefined,{month:'long',year:'numeric'})};
+    document.getElementById("lbTitle").textContent=titles[period]+" — bottle leaderboard";
+    document.getElementById("lbSub").textContent=subs[period];
+    var body=document.getElementById("lbBody");body.innerHTML="";
+    document.getElementById("lbEmpty").style.display=rows.some(function(r){return r.n>0;})?"none":"";
+    var medals=["🥇","🥈","🥉"];
+    rows.forEach(function(r,idx){var p=r.p,pet=normPet(p.pet),tr=document.createElement("tr");if(p.name==="Pearl")tr.className="me";
+      var rk=idx<3&&r.n>0?medals[idx]:(idx+1);
+      tr.innerHTML='<td class="rk">'+rk+'</td><td><b>'+esc(p.name)+'</b>'+(p.ooo?'<span class="ooo-tag">😴 OOO</span>':'')+'<div class="barmini"><i style="width:'+Math.round(r.n/max*100)+'%"></i></div></td>'+
+        '<td><span class="cmini">'+petGraphic(pet)+'</span> '+esc(pet.name)+'</td><td class="r"><span class="pill">'+r.n+'</span></td><td class="r">'+(r.n*pOz(p))+'</td>';
+      body.appendChild(tr);});
+  }
+  document.getElementById("lbctrl").addEventListener("click",function(e){var c=e.target.closest(".chip");if(!c)return;period=c.dataset.period;[].forEach.call(this.children,function(x){x.classList.toggle("sel",x===c);});renderBoard();});
+  document.querySelector(".tabs").addEventListener("click",function(e){var t=e.target.closest(".tab");if(!t)return;var id=t.dataset.tab;[].forEach.call(this.children,function(x){x.classList.toggle("active",x===t);});document.getElementById("view-pets").classList.toggle("active",id==="pets");document.getElementById("view-board").classList.toggle("active",id==="board");if(id==="board")renderBoard();});
+
+  function findP(id){for(var i=0;i<state.people.length;i++)if(state.people[i].id===id)return state.people[i];return null;}
+  function bump(){state.version=(state.version||1)+1;}
+  function say(id,txt){var el=document.getElementById("sp-"+id);if(!el)return;el.textContent=txt;el.classList.add("show");setTimeout(function(){el.classList.remove("show");},1600);}
+  function jump(id){var el=document.getElementById("pet-"+id);if(el){el.classList.remove("happy");void el.offsetWidth;el.classList.add("happy");}}
+  function logToday(p,delta){p.today=Math.max(0,(p.today||0)+delta);if(!p.history)p.history={};p.history[state.day]=p.today;}
+
+  function addBottle(id){
+    if(isOffDay()){toast("🌴 "+offReason()+" — pets are resting today. Enjoy the day off!");return;}
+    syncedAction(function(){var p=findP(id);if(!p)return;var goal=pGoal(p),wasAt=p.today>=goal;var beforeLvl=evoFor(p.stars).lvl;logToday(p,1);p.stars++;var afterEvo=evoFor(p.stars);
+    if(!wasAt&&p.today>=goal){if(p.lastGoalDay!==state.day){p.streak=(p.streak||0)+1;p.lastGoalDay=state.day;}burst("🎉",true);toast((p.pet?p.pet.name:p.name)+" is THRIVING! 🏆");var tq=MOOD_QUIPS.thrive;say(id,tq[Math.floor(Math.random()*tq.length)]);}
+    else{toast(CHEERS[Math.floor(Math.random()*CHEERS.length)]);var k=mood(p.today/goal*100).k,arr=MOOD_QUIPS[k]||MOOD_QUIPS.mid;say(id,arr[Math.floor(Math.random()*arr.length)]);}
+    if(afterEvo.lvl>beforeLvl){burst("✨",true);toast((p.pet?p.pet.name:p.name)+" EVOLVED to "+afterEvo.name+"! 🌟");}
+    checkMilestones(p);droplets(id);jump(id);bump();});}
+  function undo(id){syncedAction(function(){var p=findP(id);if(!p||p.today<=0)return;logToday(p,-1);if(p.stars>0)p.stars--;bump();});}
+  function del(id){var p=findP(id);if(!p)return;if(!confirm("Remove "+p.name+" and their pet?"))return;syncedAction(function(){state.people=state.people.filter(function(x){return x.id!==id;});bump();});}
+  function cheer(id){var p=findP(id);if(!p)return;say(id,["you got this! 🔥","drink drink drink! 🥤","hydrate or diedrate 💀💧","proud of you 🥹"][Math.floor(Math.random()*4)]);jump(id);burst("💧",false);toast("You cheered on "+p.name+"'s pet!");}
+
+  document.getElementById("resetDay").addEventListener("click",function(){if(!confirm("Start a new day? Today's counts reset (history, ⭐ & streaks kept)."))return;syncedAction(function(){state.people.forEach(function(p){if(!isOffDay(state.day)&&p.today<pGoal(p)&&!p.ooo)p.streak=0;p.today=0;});state.day=isoDay();bump();});});
+  document.getElementById("dayOffBtn").addEventListener("click",function(){
+    if(isWeekend(state.day)||isCompanyHoliday(state.day)){toast("Today's already a "+offReason()+" 🌴");return;}
+    var on=isManualOff(state.day);
+    syncedAction(function(){if(!state.holidays)state.holidays={};if(on){delete state.holidays[state.day];}else{state.holidays[state.day]=true;}bump();});
+    toast(on?"Today counts again ☀️":"Marked today a team day off 🏖️ — pets resting, streaks safe");});
+  document.getElementById("addBtn").addEventListener("click",addTeammate);
+  document.getElementById("newName").addEventListener("keydown",function(e){if(e.key==="Enter")addTeammate();});
+  function addTeammate(){var inp=document.getElementById("newName"),n=inp.value.trim();if(!n)return;syncedAction(function(){state.people.push(mk(n,state.people.length));bump();});inp.value="";toast(n+" joined with a new pet! 🐣");}
+  grid.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.add)addBottle(b.dataset.add);else if(b.dataset.cheer)cheer(b.dataset.cheer);else if(b.dataset.cust)openCust(b.dataset.cust);else if(b.dataset.undo)undo(b.dataset.undo);else if(b.dataset.ooo)toggleOOO(b.dataset.ooo);else if(b.dataset.me)setMe(b.dataset.me);else if(b.dataset.del)del(b.dataset.del);});
+  function setMe(id){var cur=lsGet("hydro-me")||"";lsSet("hydro-me",cur===id?"":id);var p=findP(id);toast(cur===id?"Unpinned your pet":((p?p.name:"You")+" pinned as yours ⭐ (saved on this device only)"));render();}
+  function toggleOOO(id){var p=findP(id);if(!p)return;var now=!p.ooo;syncedAction(function(){var q=findP(id);if(q)q.ooo=now;bump();});toast(now?(p.name+"'s pet is snoozing 😴 — streak protected while away"):(p.name+" is back! ☀️ Pet's awake."));}
+
+  // ===== customize =====
+  var custModal=document.getElementById("custModal"), custId=null, sel={};
+  function itemVal(it){return it.k?("sv:"+it.k):it.e;}
+  function optPicker(containerId,catKey,stars){var el=document.getElementById(containerId);el.innerHTML="";
+    CATALOG[catKey].forEach(function(it){var unlocked=stars>=it.c;var val=itemVal(it);var d=document.createElement("div");
+      d.className="opt sm"+(sel[catKey]===val?" sel":"")+(unlocked?"":" lock");d.title=it.label||"";
+      d.innerHTML=(it.k?heldSvg(it.k,1.3):(it.e||"🚫"))+(unlocked?"":'<span class="lk">'+it.c+'⭐</span>');
+      d.onclick=function(){if(!unlocked){toast("🔒 Unlock at "+it.c+"⭐ (you have "+stars+")");return;}sel[catKey]=val;optPicker(containerId,catKey,stars);updatePrev();};
+      el.appendChild(d);});}
+  function accPicker(kind,containerId,stars){var el=document.getElementById(containerId);el.innerHTML="";
+    var cur=(sel[kind]&&sel[kind].style)?sel[kind]:null;
+    var sw=document.createElement("div");sw.className="accstyles";
+    ACC_STYLES[kind].forEach(function(st){var unlocked=stars>=st.c;var d=document.createElement("div");
+      d.className="opt sm accopt"+((cur?cur.style:"")===st.id?" sel":"")+(unlocked?"":" lock");
+      d.title=st.label+(st.c?(" · "+st.c+"⭐"):"");
+      d.innerHTML=(st.id?accSvg(kind,st.id,(cur?cur.color:"#ff8fb1")):'<span class="noneic">🚫</span>')+(unlocked?"":'<span class="lk">'+st.c+'⭐</span>');
+      d.onclick=function(){if(!unlocked){toast("🔒 Unlock at "+st.c+"⭐ (you have "+stars+")");return;}if(!st.id){sel[kind]="";}else{sel[kind]={style:st.id,color:(cur?cur.color:"#ff8fb1")};}accPicker(kind,containerId,stars);updatePrev();};
+      sw.appendChild(d);});
+    el.appendChild(sw);
+    if(cur){var cw=document.createElement("div");cw.className="acccolors";
+      ACC_COLORS.forEach(function(col){var d=document.createElement("div");d.className="sw sm"+(cur.color===col?" sel":"");d.style.background=col;d.title="color";
+        d.onclick=function(){sel[kind]={style:cur.style,color:col};accPicker(kind,containerId,stars);updatePrev();};cw.appendChild(d);});
+      el.appendChild(cw);}}
+  function decorPicker(stars){var el=document.getElementById("decorPick");el.innerHTML="";
+    CATALOG.decor.forEach(function(it){var unlocked=stars>=it.c;var on=sel.decor.indexOf(it.e)>=0;var d=document.createElement("div");
+      d.className="opt sm"+(on?" sel":"")+(unlocked?"":" lock");d.innerHTML=it.e+(unlocked?"":'<span class="lk">'+it.c+'⭐</span>');
+      d.onclick=function(){if(!unlocked){toast("🔒 Unlock at "+it.c+"⭐ (you have "+stars+")");return;}var i=sel.decor.indexOf(it.e);if(i>=0)sel.decor.splice(i,1);else{if(sel.decor.length>=4){toast("Max 4 decor items");return;}sel.decor.push(it.e);}decorPicker(stars);updatePrev();};
+      el.appendChild(d);});}
+  function scenePicker(stars){var el=document.getElementById("bgPick");el.innerHTML="";
+    SCENES.forEach(function(sc){var unlocked=stars>=sc.c;var d=document.createElement("div");d.className="scene"+(sel.bg===sc.id?" sel":"")+(unlocked?"":" lock");d.style.background=sc.css;
+      d.innerHTML='<span class="sn">'+sc.n+(unlocked?"":" 🔒"+sc.c+"⭐")+'</span>';
+      d.onclick=function(){if(!unlocked){toast("🔒 Unlock at "+sc.c+"⭐");return;}sel.bg=sc.id;scenePicker(stars);updatePrev();};el.appendChild(d);});}
+  function creaturePicker(){var el=document.getElementById("creaturePick");el.innerHTML="";
+    ANIMAL_TYPES.forEach(function(t){var d=document.createElement("div");d.className="opt anim"+(sel.creature===t?" sel":"");d.title=ANIMAL_NAMES[t];d.innerHTML=svgCreature(t,sel.color,null,sel.fstyle);d.onclick=function(){sel.creature=t;creaturePicker();faceStylePicker();updatePrev();};el.appendChild(d);});
+  }
+  function faceStylePicker(){var el=document.getElementById("faceStylePick");if(!el)return;el.innerHTML="";
+    var base=(sel.creature&&isAnimal(sel.creature))?sel.creature:"cat";
+    FACE_STYLES.forEach(function(f){var d=document.createElement("div");d.className="opt anim"+(sel.fstyle===f.id?" sel":"");d.title=f.label;d.innerHTML=svgCreature(base,sel.color,null,f.id);d.onclick=function(){sel.fstyle=f.id;faceStylePicker();updatePrev();};el.appendChild(d);});}
+  function colorPicker(){var el=document.getElementById("colorPick");el.innerHTML="";
+    COLORS.forEach(function(c){var d=document.createElement("div");d.className="sw"+(sel.color===c?" sel":"");d.style.background=c;d.onclick=function(){sel.color=c;colorPicker();creaturePicker();faceStylePicker();updatePrev();};el.appendChild(d);});}
+  function updatePrev(){var pg=(sel.goal>0?sel.goal:state.goal);var fake={id:"prev",today:pg,goal:sel.goal,ozPer:sel.ozPer,pet:sel};document.getElementById("prevBox").innerHTML=petStageHTML(fake,true);}
+  function openCust(id){var p=findP(id);if(!p)return;custId=id;var pet=normPet(p.pet);
+    sel={creature:pet.creature,color:pet.color,name:pet.name,fstyle:pet.fstyle,hat:pet.hat,face:pet.face,neck:pet.neck,item:pet.item,bg:pet.bg,decor:pet.decor.slice(),goal:(p.goal>0?p.goal:null),ozPer:(p.ozPer>0?p.ozPer:null)};
+    document.getElementById("custHint").innerHTML="Editing <b>"+esc(p.name)+"</b>'s pet · you've earned <b>"+p.stars+"⭐</b> (unlocks are permanent, not spent).";
+    document.getElementById("petName").value=pet.name;
+    document.getElementById("custGoal").value=sel.goal?String(sel.goal):"";
+    document.getElementById("custOz").value=sel.ozPer?String(sel.ozPer):"";
+    creaturePicker();faceStylePicker();colorPicker();accPicker("hat","hatPick",p.stars);accPicker("face","facePick",p.stars);accPicker("neck","neckPick",p.stars);optPicker("itemPick","item",p.stars);scenePicker(p.stars);decorPicker(p.stars);updatePrev();
+    custModal.classList.add("show");}
+  document.getElementById("petName").addEventListener("input",function(){sel.name=this.value;});
+  document.getElementById("custGoal").addEventListener("change",function(){sel.goal=this.value?parseInt(this.value,10):null;updatePrev();});
+  document.getElementById("custOz").addEventListener("change",function(){sel.ozPer=this.value?parseInt(this.value,10):null;updatePrev();});
+  document.getElementById("custCancel").onclick=function(){custModal.classList.remove("show");};
+  document.getElementById("custSave").onclick=function(){var id=custId,nm=document.getElementById("petName").value.trim()||"My Pet";custModal.classList.remove("show");
+    syncedAction(function(){var p=findP(id);if(!p)return;p.goal=sel.goal>0?sel.goal:null;p.ozPer=sel.ozPer>0?sel.ozPer:null;p.pet={creature:sel.creature,color:sel.color,name:nm,fstyle:sel.fstyle||"cute",hat:sel.hat,face:sel.face,neck:sel.neck,item:sel.item,bg:sel.bg,decor:sel.decor.slice()};bump();});toast("Pet saved! Looking fresh. ✨");};
+
+  // ===== theme modal =====
+  function renderThemeGrid(){var g=document.getElementById("themeGrid");g.innerHTML="";
+    for(var id in THEMES){if(!THEMES.hasOwnProperty(id))continue;(function(id){var t=THEMES[id];var d=document.createElement("div");d.className="themeopt"+(themeId===id?" sel":"");
+      d.style.background="linear-gradient(180deg,"+t.vars.panel2+","+t.vars.bg+")";
+      d.innerHTML='<div class="row"><span style="background:'+t.vars.aqua+'"></span><span style="background:'+t.vars.green+'"></span><span style="background:'+t.vars.gold+'"></span><span style="background:'+t.vars.pink+'"></span></div><div class="tn">'+t.n+'</div>';
+      d.onclick=function(){themeId=id;lsSet(TKEY,id);applyTheme(id);renderThemeGrid();};g.appendChild(d);})(id);}}
+  document.getElementById("themeBtn").onclick=function(){renderThemeGrid();document.getElementById("themeModal").classList.add("show");};
+  document.getElementById("themeClose").onclick=function(){document.getElementById("themeModal").classList.remove("show");};
+
+  // ===== onboarding / tour =====
+  var tourModal=document.getElementById("tourModal"), tourStep=0;
+  function renderTour(){var s=TOUR[tourStep];document.getElementById("tourEmoji").textContent=s.e;document.getElementById("tourTitle").textContent=s.t;document.getElementById("tourBody").innerHTML=s.b;
+    var dots=document.getElementById("tourDots");dots.innerHTML="";TOUR.forEach(function(_,i){var x=document.createElement("i");if(i===tourStep)x.className="on";dots.appendChild(x);});
+    document.getElementById("tourBack").style.visibility=tourStep===0?"hidden":"visible";
+    document.getElementById("tourNext").textContent=tourStep===TOUR.length-1?"Let's go! 💦":"Next";}
+  function openTour(){tourStep=0;renderTour();tourModal.classList.add("show");}
+  function closeTour(){tourModal.classList.remove("show");lsSet(OKEY,"1");}
+  document.getElementById("howBtn").onclick=openTour;
+  document.getElementById("tourSkip").onclick=closeTour;
+  document.getElementById("tourBack").onclick=function(){if(tourStep>0){tourStep--;renderTour();}};
+  document.getElementById("tourNext").onclick=function(){if(tourStep<TOUR.length-1){tourStep++;renderTour();}else closeTour();};
+
+  // join
+  var joinModal=document.getElementById("joinModal");
+  document.getElementById("joinBtn").onclick=function(){joinModal.classList.add("show");};
+  document.getElementById("joinCancel").onclick=function(){joinModal.classList.remove("show");};
+  document.getElementById("joinGo").onclick=function(){var c=document.getElementById("joinCode").value.trim();if(!c)return;joinModal.classList.remove("show");joinRoom(c);};
+
+  // effects
+  var fx=document.getElementById("fx");
+  function burst(emoji,big){var n=big?18:8;for(var i=0;i<n;i++){var s=document.createElement("div");s.className="burst";s.textContent=emoji;var a=Math.random()*Math.PI*2,r=80+Math.random()*(big?260:140);s.style.left=(50+(Math.random()*20-10))+"%";s.style.top=(50+(Math.random()*20-10))+"%";s.style.setProperty("--dx",(Math.cos(a)*r)+"px");s.style.setProperty("--dy",(Math.sin(a)*r-40)+"px");fx.appendChild(s);setTimeout(function(el){return function(){el.remove();};}(s),1000);}}
+  function droplets(id){var pet=document.getElementById("pet-"+id);if(!pet)return;var rc=pet.getBoundingClientRect();for(var i=0;i<7;i++){var s=document.createElement("div");s.className="burst";s.textContent="💧";s.style.left=(rc.left+rc.width/2)+"px";s.style.top=(rc.top+rc.height)+"px";s.style.setProperty("--dx",((Math.random()*60-30))+"px");s.style.setProperty("--dy",(-40-Math.random()*60)+"px");fx.appendChild(s);setTimeout(function(el){return function(){el.remove();};}(s),1000);}}
+  var toastEl=document.getElementById("toast"),toastT;
+  function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show");},1700);}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+  // floating villa hearts
+  (function villaHearts(){var vb=document.getElementById("villabg");if(!vb)return;var hearts=["💕","💖","💞","🤍","💛"];for(var i=0;i<9;i++){var h=document.createElement("div");h.className="heart";h.textContent=hearts[i%hearts.length];h.style.left=(5+Math.random()*90)+"%";h.style.fontSize=(16+Math.random()*18)+"px";h.style.animationDuration=(11+Math.random()*10)+"s";h.style.animationDelay=(-Math.random()*16)+"s";vb.appendChild(h);}})();
+
+  // joke ticker
+  var jb=document.getElementById("jokebar"),ji=Math.floor(Math.random()*JOKES.length);
+  function nextJoke(){jb.textContent="💬 "+JOKES[ji%JOKES.length];ji++;}nextJoke();setInterval(nextJoke,9000);
+
+  // auto day rollover (checks every 30s)
+  setInterval(function(){if(rollover()){document.getElementById("datesub").textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});renderChallenge();render();toast("🌅 New day! Pets are thirsty again — feed 'em!");}},30000);
+
+  // ===== live sync (Google Sheet via Apps Script) =====
+  var pollTimer=null, writeQueue=Promise.resolve();
+  function setDot(cls,txt){dot.className="dot"+(cls?" "+cls:"");if(txt!==undefined)syncText.textContent=txt;}
+  function liveOK(){dot.className="dot on";syncText.textContent="🌐 Live · synced to team Sheet";}
+  function syncedAction(mutate){
+    if(!GAS_URL){mutate();render();return;}
+    writeQueue=writeQueue.then(function(){return pullOnce(true).catch(function(){}).then(function(){mutate();lastAppliedVersion=state.version;return pushOnce();});});
+    mutate();render();
+  }
+  function pushOnce(){
+    if(!GAS_URL)return Promise.resolve();
+    return fetch(GAS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(state)})
+      .then(function(){lastAppliedVersion=state.version;liveOK();})
+      .catch(function(){setDot("warn","Live: saved locally, retrying…");});
+  }
+  function pullOnce(silent){
+    if(!GAS_URL)return Promise.resolve();
+    return fetch(GAS_URL,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("get "+r.status);return r.json();}).then(function(remote){
+      if(remote&&remote.version&&remote.version>=lastAppliedVersion){
+        if(remote.version>state.version||JSON.stringify(remote)!==JSON.stringify(state)){
+          state=migrate(remote);lastAppliedVersion=remote.version;rollover();if(goalNum)goalNum.value=state.goal;render();saveLocal();
+        }
+      }
+      if(!silent)liveOK();
+    });
+  }
+  function startPolling(){if(pollTimer)clearInterval(pollTimer);pollTimer=setInterval(function(){pullOnce(true).catch(function(){setDot("warn","Live: reconnecting…");});},5000);}
+  function joinRoom(){toast("This board is fixed to your team Sheet.");}
+  function copyInvite(){toast("Just share the hosted link with your team 🔗");}
+  document.getElementById("goLive").onclick=function(){setDot("warn","Syncing…");pullOnce(false).then(function(){toast("Synced with the team! 🌊");}).catch(function(){setDot("err","Can't reach the team Sheet (network/permissions).");toast("Sync failed — playing locally.");});};
+  document.getElementById("goLive").textContent="🔄 Sync now";
+  document.getElementById("joinBtn").style.display="none";
+  copyInviteBtn.onclick=copyInvite; copyInviteBtn.style.display="none";
+  // auto-connect on load
+  setDot("warn","Connecting to team Sheet…");
+  pullOnce(false).then(startPolling).catch(function(){setDot("err","Can't reach the team Sheet — playing locally for now.");startPolling();});
+
+  renderChallenge();render();
+  if(!lsGet(OKEY)){lsSet(OKEY,"1");openTour();}
+})();
+</script>
+</body>
+</html>
